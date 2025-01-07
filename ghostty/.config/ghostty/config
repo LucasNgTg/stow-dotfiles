@@ -1,0 +1,12 @@
+theme = rose-pine
+font-size=13
+gtk-titlebar=false
+
+background-opacity=0.8
+background-blur-radius=8
+
+mouse-hide-while-typing
+mouse-scroll-multiplier=3
+
+keybind = alt+k=scroll_page_up
+keybind = alt+j=scroll_page_down
