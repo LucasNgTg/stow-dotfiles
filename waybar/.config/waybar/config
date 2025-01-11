@@ -5,20 +5,24 @@
     "position": "top", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 4, // Gaps between modules (4px)
+    "spacing": 0, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
         "custom/separator",
+        "disk",
         "cpu",
         "memory",
         "backlight",
-        "pulseaudio",
+        "pulseaudio#output",
+        "custom/audio-separator",
+        "pulseaudio#input",
         "custom/media"
     ],
     "modules-center": [
         "hyprland/workspaces"
     ],
     "modules-right": [
+        "tray",
         "network",
         "battery",
         "clock",
@@ -38,21 +42,37 @@
         "on-scroll-down": "hyprctl dispatch workspace r+1"
     },
     "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<tt>{calendar}</tt>",
         "format": "  {:%H:%M}",
         "format-alt": "   {:%a - %d/%m/%Y}",
         "calendar": {
             "format": {
-                "today": "<b><u>{}</u></b>"
-            }
+                "months": "<span color='#9ccfd8'><b>{}</b></span>",
+                "weekdays": "<span color='#f6c177'><b>{}</b></span>",
+                "days": "<span color='#908caa'>{}</span>",
+                "today": "<span color='#e0def4'><b>{}</b></span>"
+            },
+            "mode-mon-col": 3,
+            "on-scroll": 1
+        },
+        "actions": {
+            "on-scroll-down": "shift_up",
+            "on-scroll-up": "shift_down",
+            "on-click-right": "shift_reset",
+            "on-click-middle": "mode"
         }
+    },
+    "disk": {
+        "format": "   {percentage_used}%",
+        "tooltip-format": "{used}/{total}"
     },
     "cpu": {
         "format": "   {usage}%",
-        "tooltip": false
+        "tooltip-format": "{usage0}\n{usage1}\n{usage2}\n{usage3}"
     },
     "memory": {
-        "format": "   {}%"
+        "format": "   {}%",
+        "tooltip-format": "RAM: {used:0.1f}/{total:0.1f}Gib used ({percentage}%)\nSWAP: {swapUsed:0.1f}/{swapTotal:0.1f}Gib used ({swapPercentage}%)"
     },
     "backlight": {
         // "device": "acpi_video1",
@@ -67,30 +87,28 @@
         },
         "format": "{icon}   {capacity}% ",
         "format-full": "{icon}   {capacity}%",
-        "format-charging": "{capacity}% ",
+        "format-charging": "  {capacity}%",
         "format-plugged": "  {capacity}% ",
         "format-alt": "{icon}  {time}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "    {essid} ({signalStrength}%)",
-        "format-ethernet": "󰈁 {ipaddr}/{cidr}",
-        "tooltip-format": "󰈁  {ifname} via {gwaddr}",
+        "format-wifi": "    ({signalStrength}%)",
+        "format-ethernet": "󰈁 Ethernet",
         "format-linked": "󰈁  {ifname} (No IP)",
         "format-disconnected": "   Disconnected",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": "󰈁  {ifname} via {gwaddr}",
+        "tooltip-format-ethernet": "{ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid}",
+        "tooltip-forma-disconnected": "Disconnected"
     },
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{icon}   {volume}% | {format_source}",
-        "format-bluetooth": "{icon}   {volume}% | {format_source}",
-        "format-bluetooth-muted": "󰝟  {icon} | {format_source}",
-        "format-muted": "󰝟 | {format_source}",
-        "format-source": " {volume}%",
-        "format-source-muted": "",
+    "pulseaudio#output": {
+        "format": "{icon}   {volume}% ",
+        "format-bluetooth": "{icon}   {volume}% ",
+        "format-bluetooth-muted": "󰝟  {icon} ",
+        "format-muted": "󰝟 ",
         "format-icons": {
             "headphone": "",
             "hands-free": "",
@@ -100,7 +118,18 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "pwvucontrol"
+        "tooltip": false,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    },
+    "pulseaudio#input": {
+        "format": " {format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": "",
+        "tooltip": false,
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%+ --limit 1",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%- --limit 1",
+        "on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
+        "max-volume": 10
     },
     "custom/media": {
         "format": "{icon} {text}",
@@ -114,12 +143,19 @@
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
+    "tray": {
+        "icon-size": 20,
+        "spacing": 10
+    },
     "custom/power": {
         "format" : "󰐥",
 		"tooltip": false,
         "on-click": "wleave --protocol layer-shell"
     },
     "custom/separator": {
-    "format": " "
+        "format": " "
+    },
+    "custom/audio-separator": {
+        "format": "|"
     }
 }

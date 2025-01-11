@@ -1,22 +1,22 @@
-@import "./rose-pine.css";
+@import "./palette.css";
 
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+  /* `otf-font-awesome` is required to be installed for icons */
+  font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
 }
 
 window#waybar {
-    /* background-color: rgba(31, 29, 46, 0.7); */
-    background-color: transparent;
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-    color: #ffffff;
-    transition-property: background-color;
-    transition-duration: .5s;
+  /* background-color: rgba(31, 29, 46, 0.7); */
+  background-color: transparent;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 8px;
+  color: @text-bright;
+  transition-property: background-color;
+  transition-duration: 0.5s;
 }
 
 window#waybar.hidden {
-    opacity: 0.2;
+  opacity: 0.2;
 }
 
 /*
@@ -29,50 +29,50 @@ window#waybar.solo {
 */
 
 window#waybar.termite {
-    background-color: #3F3F3F;
+  background-color: #3f3f3f;
 }
 
 window#waybar.chromium {
-    background-color: #000000;
-    border: none;
+  background-color: @crust;
+  border: none;
 }
 
 button {
-    /* Use box-shadow instead of border so the text isn't offset */
-    box-shadow: inset 0 -3px transparent;
-    /* Avoid rounded borders under each button name */
-    border: none;
-    border-radius: 0;
+  /* Use box-shadow instead of border so the text isn't offset */
+  box-shadow: inset 0 -3px transparent;
+  /* Avoid rounded borders under each button name */
+  border: none;
+  border-radius: 0;
 }
 
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
-    background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
+  background: inherit;
+  box-shadow: inset 0 -3px @text-bright;
 }
 
 /* you can set a style on hover for any module like this */
 #pulseaudio:hover {
-    background-color: rgb(234, 157, 52);
+  background-color: @gold-dawn;
 }
 
 #workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: #ffffff;
+  padding: 0 5px;
+  background-color: transparent;
+  color: @text-bright;
 }
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 #workspaces button.focused {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+  background-color: #64727d;
+  box-shadow: inset 0 -3px @text-bright;
 }
 
 #workspaces button.urgent {
-    color: @love;
+  color: @love;
 }
 
 #clock,
@@ -94,106 +94,143 @@ button:hover {
 #mpd,
 #keyboard-state,
 #custom-power {
-    padding: 0 14px;
-    color: #ffffff;
-    border-radius: 9999px;
-    margin: 0 2px;
-    transition: 0.2s;
+  padding: 0 14px;
+  color: @text-bright;
+  border-radius: 9999px;
+  margin: 0 6px;
+  transition: 0.2s;
 }
 
 #window,
 #workspaces {
-    margin: 0 4px;
+  margin: 0 4px;
 }
 
 /* If workspaces is the leftmost module, omit left margin */
 .modules-left > widget:first-child > #workspaces {
-    margin-left: 4px;
+  margin-left: 4px;
 }
 
 /* If workspaces is the rightmost module, omit right margin */
 .modules-right > widget:last-child > #workspaces {
-    margin-right: 4px;
+  margin-right: 4px;
 }
 
 .modules-center {
-    background-color: rgba(38, 35, 58, 0.7);
-    padding: 0 4px;
-    border-radius: 10px;
+  background-color: rgba(38, 35, 58, 0.7);
+  padding: 0 4px;
+  border-radius: 10px;
 }
 
 #clock {
-    background-color: @highlightMed;
+  background-color: @highlightMed;
+}
+
+#clock:hover {
+  background-color: @highlightLow;
 }
 
 #battery {
-    background-color: @iris;
-    color: #000000;
+  background-color: @iris;
+  color: @crust;
 }
 
-#battery.charging, #battery.plugged {
-    background-color: @foam;
-    color: #000000;
+#battery.charging,
+#battery.plugged {
+  background-color: @foam;
+  color: @crust;
 }
 
 @keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
+  to {
+    background-color: @text-bright;
+    color: @crust;
+  }
 }
 
 /* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-    background-color: @love;
-    color: #ffffff;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+  background-color: @love;
+  color: @text-bright;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
 label:focus {
-    background-color: #000000;
+  background-color: @crust;
+}
+
+#disk {
+  background-color: @green;
+  color: @crust;
 }
 
 #cpu {
-    background-color: @foam;
-    color: #000000;
+  background-color: @foam;
+  color: @crust;
 }
 
 #memory {
-    background-color: @rose;
-    color: #000000;
+  background-color: @rose;
+  color: @crust;
 }
 
 #backlight {
-    background-color: @muted;
+  background-color: @muted;
 }
 
 #network {
-    background-color: @pine;
+  background-color: @pine;
 }
 
 #network.disconnected {
-    background-color: @love;
+  background-color: @love;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @love;
 }
 
 #pulseaudio {
-    background-color: @gold;
-    color: #000000;
+  background-color: @gold;
+  color: @crust;
 }
 
-#pulseaudio.muted {
-    background-color: @gold;
-    color: #444444;
+#pulseaudio.output {
+  padding-right: 0;
+  margin-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+#pulseaudio.input {
+  padding-left: 0;
+  margin-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#custom-audio-separator {
+  color: #000;
+  background-color: @gold;
 }
 
 #custom-power {
-    background-color: @love;
+  background-color: @love;
 }
 
 #custom-power:hover {
-    background-color: rgb(180, 99, 122);
+  background-color: @maroon;
+}
+
+tooltip {
+    background-color: rgba(25, 23, 36, 0.85);
 }
