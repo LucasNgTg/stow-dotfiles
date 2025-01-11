@@ -10,3 +10,10 @@ mouse-scroll-multiplier=3
 
 keybind = alt+k=scroll_page_up
 keybind = alt+j=scroll_page_down
+keybind = ctrl+shift+l=next_tab
+keybind = ctrl+shift+h=previous_tab
+
+shell-integration = zsh
+command = /usr/bin/zsh
+
+palette = 6=#ea9d34
