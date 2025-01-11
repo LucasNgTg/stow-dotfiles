@@ -7,9 +7,4 @@ vim.cmd("set termguicolors")
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Keymaps
-vim.keymap.set("n", "<leader>h", ":nohlsearch<CR>")
-vim.keymap.set("n", "<C-M-j>", "yyp")
-vim.keymap.set("n", "<C-M-k>", "yyP")
-
 vim.wo.number = true

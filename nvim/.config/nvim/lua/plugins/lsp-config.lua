@@ -30,7 +30,12 @@ return {
                 capabilities = capabilities
             })
 			lspconfig.emmet_language_server.setup({
-                capabilities = capabilities
+                capabilities = capabilities,
+                init_options = {
+                    showAbbreviationSuggestions = true,
+                    showExpandedAbbreviation = "always",
+                    showSuggestionsAsSnippets = true,
+                }
             })
 
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})

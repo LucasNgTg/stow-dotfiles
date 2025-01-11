@@ -4,6 +4,6 @@ return {
 	config = function()
 		require("colorizer").setup({
 			"*",
-		})
+		}, { css = true })
 	end,
 }
