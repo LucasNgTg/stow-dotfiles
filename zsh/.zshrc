@@ -17,7 +17,7 @@ export EDITOR=nvim
 # Aliases
 alias ls='ls -A --color'
 alias mkdir='mkdir -p'
-alias pacman='sudo pacman'
+alias pacmanls='pacman -Q | fzf'
 alias vim='nvim'
 alias init-regen='sudo mkinitcpio -P'
 alias grub-regen='sudo grub-mkconfig -o /boot/grub/grub.cfg'
@@ -92,5 +92,16 @@ export FZF_DEFAULT_OPTS="
 	--color=border:#403d52,header:#31748f,gutter:#191724
 	--color=spinner:#f6c177,info:#9ccfd8
 	--color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+
+# Yazi
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    rm -f -- "$tmp"
+}
+
 # Starship
 eval "$(starship init zsh)"
