@@ -153,9 +153,11 @@
         "on-click": "wleave --protocol layer-shell"
     },
     "custom/separator": {
-        "format": " "
+        "format": " ",
+        "tooltip": false
     },
     "custom/audio-separator": {
-        "format": "|"
+        "format": "|",
+        "tooltip": false
     }
 }
