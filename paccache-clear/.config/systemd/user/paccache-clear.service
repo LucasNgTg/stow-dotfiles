@@ -1,0 +1,6 @@
+[Unit]
+Descripton=Clear pacman and yay cache weekly
+
+[Service]
+Type=oneshot
+ExecStart=/home/August/.local/bin/paccache-clear
