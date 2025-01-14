@@ -14,15 +14,32 @@ compinit
 # Set neovim as default editor
 export EDITOR=nvim
 
-# Aliases
+### Start of Aliases
 alias ls='ls -A --color'
 alias mkdir='mkdir -p'
-alias pacmanls='pacman -Q | fzf'
 alias vim='nvim'
 alias init-regen='sudo mkinitcpio -P'
 alias grub-regen='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias tar-comp='tar -czvf'
 alias tar-ext='tar -xzvf'
+
+alias pacmanls='pacman -Q | fzf'
+alias pacman-clo='sudo pacman -Qdtq | sudo pacman -Rns -'
+
+alias check-cache='du -sh /var/cache/pacman/pkg .cache/yay'
+alias paccache-clear='$HOME/.local/bin/paccache-clear'
+
+# Dry-run cache - installed and uninstalled
+alias paccache-d='paccache -dvk2'
+alias paccache-du='paccache -duvk0'
+
+# Apply clear - installed and uninstalled
+alias paccache-r='paccache -rvk2'
+alias paccache-r='paccache -ruvk0'
+
+# Clear 
+
+### End of Aliases
 
 # Keybinds
 bindkey '^[[Z' autosuggest-accept
