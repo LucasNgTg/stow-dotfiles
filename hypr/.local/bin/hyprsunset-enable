@@ -1,0 +1,12 @@
+#!/bin/sh
+
+# Kill current hyprsunset session
+killall -q hyprsunset
+
+# Get current hour
+current_hour=$(date +%H)
+
+# Activate hyprsunset if it's 18h to 6h
+if [ "$current_hour" -ge 18 ] || [ "$current_hour" -lt 6 ]; then
+    hyprsunset
+fi

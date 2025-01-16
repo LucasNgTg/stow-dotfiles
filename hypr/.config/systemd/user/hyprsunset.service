@@ -1,0 +1,6 @@
+[Unit]
+Description=Hyprsunset at specified times
+
+[Service]
+Type=oneshot
+ExecStart=/home/August/.local/bin/hyprsunset-enable

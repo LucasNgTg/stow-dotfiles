@@ -1,0 +1,9 @@
+[Unit]
+Description=Run hyprsunset on specified time
+
+[Timer]
+OnCalendar=*-*-* 18:00:00
+OnCalendar=*-*-* 6:00:00
+
+[Install]
+WantedBy=timers.target
