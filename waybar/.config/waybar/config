@@ -15,8 +15,8 @@
         "backlight",
         "pulseaudio#output",
         "custom/audio-separator",
-        "pulseaudio#input",
-        "custom/media"
+        "pulseaudio#input"
+        // "custom/media"
     ],
     "modules-center": [
         "hyprland/workspaces"
@@ -131,21 +131,22 @@
         "on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
         "max-volume": 10
     },
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+    // "custom/media": {
+        // "format": "{icon} {text}",
+        // "return-type": "json",
+        // "max-length": 40,
+        // "format-icons": {
+            // "spotify": "",
+            // "default": "🎜"
+        // },
+        // "escape": true,
+        // "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-    },
+    // },
     "tray": {
         "icon-size": 20,
-        "spacing": 10
+        "spacing": 10,
+        "reverse-direction": true
     },
     "custom/power": {
         "format" : "󰐥",
