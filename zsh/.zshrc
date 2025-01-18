@@ -22,6 +22,7 @@ alias init-regen='sudo mkinitcpio -P'
 alias grub-regen='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias tar-comp='tar -czvf'
 alias tar-ext='tar -xzvf'
+alias cp-last='history 1 | tail -n 1 | cut -c 8- | zsh | wl-copy'
 
 alias pacmanls='pacman -Q | fzf'
 alias pacman-clo='sudo pacman -Qdtq | sudo pacman -Rns -'
@@ -44,6 +45,14 @@ alias paccache-r='paccache -ruvk0'
 bindkey '^[[Z' autosuggest-accept
 bindkey '^k' history-search-backward
 bindkey '^j' history-search-forward
+
+function vi-yank-copy {
+    zle vi-yank
+   echo "$CUTBUFFER" | wl-copy
+}
+
+zle -N vi-yank-copy
+bindkey -M vicmd 'y' vi-yank-copy
 
 # History modifications
 HISTDUP=erase
@@ -123,6 +132,12 @@ function y() {
 
 # Starship
 eval "$(starship init zsh)"
+
+type starship_zle-keymap-select >/dev/null || \
+{
+  echo "Load starship"
+  eval "$(/usr/local/bin/starship init zsh)"
+}
 
 
 ### End of configs
