@@ -7,4 +7,7 @@ vim.cmd("set termguicolors")
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+vim.cmd('nnoremap o o<Esc>0"_D')
+vim.cmd('nnoremap O O<Esc>0"_D')
+
 vim.wo.number = true
