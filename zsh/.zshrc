@@ -37,7 +37,6 @@ alias paccache-du='paccache -duvk0'
 alias paccache-r='paccache -rvk2'
 alias paccache-r='paccache -ruvk0'
 
-# Clear 
 
 ### End of Aliases
 
@@ -99,8 +98,10 @@ zinit light zsh-users/zsh-autosuggestions
 # Fzf tab
 zinit light Aloxaf/fzf-tab
 
-
 ### End of zsh plugins
+
+### Start of configs
+
 
 # Fzf
 export FZF_DEFAULT_OPTS="
@@ -122,3 +123,6 @@ function y() {
 
 # Starship
 eval "$(starship init zsh)"
+
+
+### End of configs
