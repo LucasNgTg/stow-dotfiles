@@ -17,13 +17,13 @@ return {
         lua = 210,
       },
       highlight = {
-        "RainbowDelimiterViolet",
+        "RainbowDelimiterYellow",
         "RainbowDelimiterBlue",
+        "RainbowDelimiterOrange",
         "RainbowDelimiterRed",
+        "RainbowDelimiterViolet",
         "RainbowDelimiterGreen",
         "RainbowDelimiterCyan",
-        "RainbowDelimiterYellow",
-        "RainbowDelimiterOrange",
       },
     }
   end,
