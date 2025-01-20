@@ -4,6 +4,8 @@ vim.cmd("set softtabstop=2")
 vim.cmd("set shiftwidth=2")
 vim.cmd("set termguicolors")
 
+vim.g.loaded_matchit = 1
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
