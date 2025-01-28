@@ -35,8 +35,8 @@ edit = [
 	{ run = 'xdg-open "$1"',                desc = "Open", for = "linux" },
 ]
 open = [
-	{ run = 'mupdf "$1"',                desc = "Open", for = "linux" },
-	{ run = 'gimp "$1"',                desc = "GIMP", for = "linux" },
+	{ run = 'mupdf "$1"', desc = "Open", for = "linux" },
+	{ run = 'gimp "$1"', desc = "GIMP", for = "linux" },
 ]
 reveal = [
 	{ run = 'xdg-open "$(dirname "$1")"',           desc = "Reveal", for = "linux" },
@@ -50,8 +50,23 @@ play = [
 	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]
 
+### Start of custom
+
+musescore = [
+  { run = 'mscore "$@"', desc = "Musescore", for = "linux" },
+]
+
+### End of custom
+
 [open]
 rules = [
+  ### Start of custom
+
+  # Musescore
+  { name = "*.mscz", use = [ "musescore" ] },
+
+  ### End of custom
+
 	# Folder
 	{ name = "*/", use = [ "edit", "open", "reveal" ] },
 	# Text
