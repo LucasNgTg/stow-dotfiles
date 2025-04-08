@@ -54,6 +54,7 @@ function vi-yank-copy {
 zle -N vi-yank-copy
 bindkey -M vicmd 'y' vi-yank-copy
 
+# Select quoted text
 autoload -U select-quoted
 zle -N select-quoted
 for m in visual viopp; do
