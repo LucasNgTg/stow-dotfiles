@@ -5,11 +5,11 @@ return {
     "hrsh7th/nvim-cmp",
   },
   config = function()
-    local npairs = require("nvim-autopairs")
+    -- local npairs = require("nvim-autopairs")
 
-    npairs.setup({
-      check_ts = true,
-    })
+    -- npairs.setup({
+    --   check_ts = true,
+    -- })
 
     local cmp_autopairs = require("nvim-autopairs.completion.cmp")
     local cmp = require("cmp")
