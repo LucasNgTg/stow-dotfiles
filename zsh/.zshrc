@@ -54,6 +54,14 @@ function vi-yank-copy {
 zle -N vi-yank-copy
 bindkey -M vicmd 'y' vi-yank-copy
 
+autoload -U select-quoted
+zle -N select-quoted
+for m in visual viopp; do
+    for c in {a,i}{\',\",\`}; do
+        bindkey -M $m $c select-quoted
+    done
+done
+
 # History modifications
 HISTDUP=erase
 setopt appendhistory
@@ -106,6 +114,7 @@ zinit light zsh-users/zsh-autosuggestions
 
 # Fzf tab
 zinit light Aloxaf/fzf-tab
+
 
 ### End of zsh plugins
 
