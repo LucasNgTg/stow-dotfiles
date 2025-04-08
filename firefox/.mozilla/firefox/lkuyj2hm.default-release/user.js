@@ -268,6 +268,13 @@ user_pref("widget.macos.titlebar-blend-mode.behind-window", true);
 user_pref("sidebar.revamp", false);
 user_pref("sidebar.verticalTabs", false);
 
+// Userchrome Toggle Extended
+user_pref("uc.tweak.borderless", true);
+user_pref("uc.tweak.borderless.no-round", true);
+user_pref("uc.tweak.no-window-controls", true);
+user_pref("uc.tweak.sidebar.wide", true);
+user_pref("uc.tweak.urlbar.not-floating", true);
+
 /****************************************************************************
  * SECTION: SMOOTHFOX                                                       *
 ****************************************************************************/

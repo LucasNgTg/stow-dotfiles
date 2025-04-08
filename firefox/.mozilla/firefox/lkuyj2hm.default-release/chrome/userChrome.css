@@ -13,7 +13,7 @@
     );
   }
 
-  --uc-bg-opaque: light-dark(rgb(239, 239, 242), rgb(27, 26, 32));
+  --uc-bg-opaque: light-dark(rgb(255, 250, 243), rgb(31, 29, 46));
   @media (-moz-platform: linux) {
     --uc-bg-opaque: ActiveCaption;
   }
