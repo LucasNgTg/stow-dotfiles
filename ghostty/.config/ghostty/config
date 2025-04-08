@@ -17,3 +17,5 @@ shell-integration = zsh
 command = /usr/bin/zsh
 
 palette = 6=#ea9d34
+palette = 4=#31748f
+cursor-color = #524f67
