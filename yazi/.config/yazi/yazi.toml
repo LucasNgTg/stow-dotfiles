@@ -32,11 +32,12 @@ ueberzug_offset = [ 0, 0, 0, 0 ]
 [opener]
 edit = [
 	{ run = '${EDITOR:-nvim} "$@"', desc = "Edit", block = true, for = "unix" },
-	{ run = 'xdg-open "$1"',                desc = "Open", for = "linux" },
+	{ run = 'xdg-open "$1"',        desc = "Open", for = "linux" },
 ]
 open = [
-	{ run = 'mupdf "$1"', desc = "Open", for = "linux" },
-	{ run = 'gimp "$1"', desc = "GIMP", for = "linux" },
+	{ run = 'mupdf "$1"',      desc = "MuPDF", for = "linux" },
+	{ run = 'xdg-open "$1"',   desc = "Open", for = "linux" },
+	{ run = 'gimp "$1"',       desc = "GIMP", for = "linux" },
 ]
 reveal = [
 	{ run = 'xdg-open "$(dirname "$1")"',           desc = "Reveal", for = "linux" },
@@ -46,9 +47,13 @@ extract = [
 	{ run = 'ya pub extract --list "$@"', desc = "Extract here", for = "unix" },
 ]
 play = [
-	{ run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
+	{ run = 'vlc "$@"', orphan = true, for = "unix" },
 	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]
+# play = [
+# 	{ run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
+# 	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
+# ]
 
 ### Start of custom
 
