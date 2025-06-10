@@ -1,4 +1,8 @@
 theme = rose-pine
+window-theme = ghostty
+window-titlebar-background = #1f1d2e
+window-titlebar-foreground = #ebbcba
+window-title-font-family = "JetBrains Mono"
 font-size=13
 gtk-titlebar=false
 
