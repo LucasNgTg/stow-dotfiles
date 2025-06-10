@@ -14,6 +14,9 @@ compinit
 # Set neovim as default editor
 export EDITOR=nvim
 
+path+=("$HOME/.local/bin")
+export PATH
+
 ### Start of Aliases
 alias ls='ls -A --color'
 alias mkdir='mkdir -p'
@@ -43,8 +46,8 @@ alias paccache-r='paccache -ruvk0'
 
 # Keybinds
 bindkey '^[[Z' autosuggest-accept
-bindkey '^k' history-search-backward
-bindkey '^j' history-search-forward
+bindkey '^p' history-search-backward
+bindkey '^n' history-search-forward
 
 function vi-yank-copy {
     zle vi-yank
