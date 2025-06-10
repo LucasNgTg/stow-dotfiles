@@ -9,18 +9,15 @@ return {
       local builtin = require("telescope.builtin")
 
       -- Telescope keymaps
-      vim.keymap.set("n", "<leader>s", builtin.find_files, {})
-      vim.keymap.set("n", "<leader>d", builtin.live_grep, {})
+      vim.keymap.set("n", "<leader>ee", builtin.find_files, {})
+      vim.keymap.set("n", "<leader>er", builtin.live_grep, {})
+      vim.keymap.set("n", "<leader>et", builtin.resume, {})
 
       require("telescope").setup({
 
         defaults = {
           mappings = {
             i = {
-              ["<C-k>"] = require("telescope.actions").move_selection_previous,
-              ["<C-j>"] = require("telescope.actions").move_selection_next,
-              ["<C-p>"] = require("telescope.actions").preview_scrolling_up,
-              ["<C-n>"] = require("telescope.actions").preview_scrolling_down,
             },
           },
         },
