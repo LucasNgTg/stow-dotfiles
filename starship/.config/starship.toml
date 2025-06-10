@@ -23,6 +23,8 @@ $time\n  \
 
 palette = "rose-pine"
 
+command_timeout = 10000
+
 [palettes.rose-pine]
 overlay = '#26233a'
 love = '#eb6f92'
@@ -35,7 +37,7 @@ iris = '#c4a7e7'
 [directory]
 format = "[](fg:overlay)[ $path ]($style)[](fg:overlay) "
 style = "bg:overlay fg:pine"
-truncation_length = 3
+truncation_length = 2
 truncation_symbol = "…/"
 
 [directory.substitutions]
@@ -43,6 +45,7 @@ Documents = "󰈙"
 Downloads = " "
 Music = " "
 Pictures = " "
+".config" = " "
 
 [fill]
 style = "fg:overlay"
