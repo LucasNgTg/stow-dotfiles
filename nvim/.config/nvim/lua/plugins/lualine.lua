@@ -1,9 +1,10 @@
 return {
+
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		local function obsidianWorkspace()
-			local default_ws = "/home/August/Documents/notes/"
+			local default_ws = os.getenv("HOME") .. "/Documents/notes/"
 			local obsidian = require("obsidian")
 
 			local current_buf_name = vim.api.nvim_buf_get_name(0)
@@ -16,18 +17,33 @@ return {
 			end
 		end
 
+    local function modeColor()
+      local colors = {
+        n = "lualine_b_normal",
+        i = "lualine_b_insert",
+        v = "lualine_b_visual"
+      }
+
+      return colors[vim.fn.mode()]
+    end
+
 		require("lualine").setup({
 			options = {
 				theme = "rose-pine",
 			},
 			sections = {
-				lualine_c = {
+				lualine_b = {
+					{ "branch" },
+					{ "diff" },
+					{ "diagnostics" },
 					{
 						obsidianWorkspace,
 						color = { fg = "#c4a7e7" },
 						icon = { "󰂺", align = "left", color = { fg = "#c4a7e7" } },
 					},
-					{ "filename" },
+				},
+				lualine_c = {
+					{ "buffers" },
 				},
 			},
 		})
