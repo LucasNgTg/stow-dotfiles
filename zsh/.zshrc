@@ -41,6 +41,7 @@ alias paccache-du='paccache -duvk0'
 alias paccache-r='paccache -rvk2'
 alias paccache-r='paccache -ruvk0'
 
+alias notes='cd $HOME/Documents/notes;nvim'
 
 ### End of Aliases
 
