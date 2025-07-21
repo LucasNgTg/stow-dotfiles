@@ -12,10 +12,14 @@ background-blur-radius=20
 mouse-hide-while-typing
 mouse-scroll-multiplier=3
 
-keybind = alt+k=scroll_page_up
-keybind = alt+j=scroll_page_down
+keybind = shift+up=scroll_page_up
+keybind = shift+down=scroll_page_down
 keybind = ctrl+shift+l=next_tab
 keybind = ctrl+shift+h=previous_tab
+keybind = "ctrl+shift+alt+c=write_screen_file:open"
+keybind = "ctrl+shift+alt+v=write_screen_file:paste"
+keybind = ctrl+shift+j=unbind
+keybind = ctrl+comma=unbind
 
 shell-integration = zsh
 command = /usr/bin/zsh
