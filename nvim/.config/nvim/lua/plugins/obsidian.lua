@@ -3,8 +3,8 @@ return {
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = true,
 	event = {
-		"BufReadPre /home/August/Documents/notes/*",
-		"BufNewFile /home/August/Documents/notes/*",
+		"BufReadPre " .. os.getenv("HOME") .. "/Documents/notes/*",
+		"BufNewFile " .. os.getenv("HOME") .. "/Documents/notes/*",
 	},
 	-- Replace the above line with this if you only want to load obsidian.nvim for markdown files in your vault:
 	-- event = {
@@ -19,8 +19,8 @@ return {
 		"nvim-lua/plenary.nvim",
 	},
 	config = function()
-		-- All accented characters
-
+		-- Normalize accented chars
+    -- normalizeStr {{{
 		local function normalizeStr(str)
 			local tableAccents = {}
 			tableAccents["c3 a0"] = "61"
@@ -81,64 +81,105 @@ return {
 				hexStr = hexStr .. string.format("%x", string.byte(str:sub(i, i))) .. " "
 			end
 
-			hexStr = vim.fn.trim(hexStr)
-
 			for k, v in pairs(tableAccents) do
 				hexStr = hexStr:gsub(k, v)
 			end
+
 			return hexStr
 				:gsub("%w%w", function(c)
 					return string.char(tonumber(c, 16))
 				end)
 				:gsub(" ", "")
 		end
+    -- }}}
 
 		require("obsidian").setup({
+      -- worksapces {{{
 			workspaces = {
 				{
 					name = "personal",
 					path = "~/Documents/notes/personal",
+					strict = true,
 				},
 				{
 					name = "biology",
 					path = "~/Documents/notes/biology",
+					strict = true,
 				},
 				{
 					name = "chemistry",
 					path = "~/Documents/notes/chemistry",
+					strict = true,
+				},
+				{
+					name = "etapa",
+					path = "~/Documents/notes/etapa",
+					strict = true,
 				},
 				{
 					name = "grammar-pt",
 					path = "~/Documents/notes/grammar/grammar-pt",
+					strict = true,
 				},
 				{
 					name = "geography",
 					path = "~/Documents/notes/geography",
+					strict = true,
 				},
 				{
 					name = "history",
 					path = "~/Documents/notes/history",
+					strict = true,
 				},
 				{
 					name = "literature-pt",
 					path = "~/Documents/notes/literature/literature-pt",
+					strict = true,
+				},
+				{
+					name = "math",
+					path = "~/Documents/notes/math",
+					strict = true,
 				},
 				{
 					name = "philosophy",
 					path = "~/Documents/notes/philosophy",
+					strict = true,
 				},
 				{
 					name = "physics",
 					path = "~/Documents/notes/physics",
+					strict = true,
 				},
 				{
 					name = "sociology",
 					path = "~/Documents/notes/sociology",
+					strict = true,
 				},
+			},
+      -- }}}
+			---@diagnostic disable-next-line: missing-fields
+			daily_notes = {
+				-- Optional, if you keep daily notes in a separate directory.
+				folder = "daily",
+				-- Optional, if you want to change the date format for the ID of daily notes.
+				date_format = "%Y-%m-%d",
+				-- Optional, if you want to change the date format of the default alias of daily notes.
+				alias_format = "%A, %d %B, %Y",
+				-- Optional, default tags to add to each new daily note created.
+				default_tags = { "daily-notes" },
+				-- Optional, if you want to automatically insert a template from your template directory like 'daily.md'
+				template = nil,
 			},
 			ui = {
 				enable = false,
+				checkboxes = {
+					[" "] = { char = "󰄱", hl_group = "ObsidianTodo", order = 1 },
+					["x"] = { char = "", hl_group = "ObsidianDone", order = 2 },
+				},
 			},
+			sort_by = "modified",
+			sort_reversed = true,
 			---@param title string|?
 			---@return string
 			note_id_func = function(title)
@@ -149,7 +190,7 @@ return {
 
 				if title ~= nil then
 					-- If title is given, transform it into valid file name.
-					suffix = normalizeStr(title:gsub(" ", "-"):gsub("---", "-"):lower()):gsub("[^A-Za-z0-9-]", "-")
+					suffix = normalizeStr(title:gsub(" ", "-"):gsub("%-%-%-", "-")):gsub("[^A-Za-z0-9-]", "-"):lower()
 				else
 					-- If title is nil, just add 4 random uppercase letters to the suffix.
 					for _ = 1, 4 do
@@ -167,30 +208,60 @@ return {
 				local path = spec.dir / tostring(spec.id)
 				return path:with_suffix(".md")
 			end,
+
+			---@param url string
+			follow_url_func = function(url)
+				vim.ui.open(url)
+			end,
+			---@param img string
+			follow_img_func = function(img)
+				vim.ui.open(img, { cmd = { "mupdf" } })
+			end,
 		})
 
-		vim.keymap.set("n", "<leader>bn", ":ObsidianNew<CR>", {})
-		vim.keymap.set("n", "<leader>bq", ":ObsidianQuickSwitch<CR>", {})
-		vim.keymap.set("n", "<leader>bt", ":ObsidianTags<CR>", {})
-		vim.keymap.set("n", "<leader>bs", ":ObsidianSearch<CR>", {})
-		vim.keymap.set("n", "<leader>bw", ":ObsidianWorkspace<CR>", {})
-		vim.keymap.set("v", "<leader>bll", ":ObsidianLink ", {})
-		vim.keymap.set("n", "<leader>blb", ":ObsidianBacklinks<CR>", {})
+    vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+      pattern = "*.md",
+      callback = function ()
+        vim.keymap.set("n", "<leader>bo", ":ObsidianOpen<CR>", {})
+        vim.keymap.set("n", "<leader>bp", ":ObsidianPasteImg ", {})
+        vim.keymap.set("n", "<leader>bn", ":ObsidianNew<CR>", {})
+        vim.keymap.set("n", "<leader>bq", ":ObsidianQuickSwitch<CR>", {})
+        vim.keymap.set("n", "<leader>bt", ":ObsidianTags<CR>", {})
+        vim.keymap.set("n", "<leader>bs", ":ObsidianSearch<CR>", {})
+        vim.keymap.set("n", "<leader>bw", ":ObsidianWorkspace<CR>", {})
+        vim.keymap.set("v", "<leader>bll", ":ObsidianLink -<CR>", {})
+        vim.keymap.set("n", "<leader>blb", ":ObsidianBacklinks<CR>", {})
+        vim.keymap.set("n", "<leader>bls", ":ObsidianLinks<CR>", {})
 
-		vim.keymap.set("v", "<leader>bln", '"by:ObsidianLinkNew ', {})
+        local prev_reg
+        vim.keymap.set("v", "<leader>bln", function()
+          -- Remember which register was in use before "b"
+          prev_reg = vim.fn.getreg(vim.v.register)
+          return '"by:ObsidianLinkNew '
+        end, { expr = true })
 
-		vim.keymap.set("c", "<CR>", function()
-			local reg_b = vim.fn.strtrans(vim.fn.getreg("b"))
+        -- Prevent selected text from changing when creating a new link with specified title
+        vim.keymap.set("c", "<CR>", function()
+          local reg_b = vim.fn.strtrans(vim.fn.getreg("b"))
+          local enter_key = vim.api.nvim_replace_termcodes("<CR>", true, false, true)
 
-			if string.sub(reg_b, -2, -1) == "^@" then
-				vim.fn.setreg("b", string.sub(reg_b, 1, -3))
-			end
+          -- Check if command is ObsidianLinkNew
+          if string.sub(vim.fn.getcmdline(), 1, 15) == "ObsidianLinkNew" then
+            -- Remove new line character if present
+            if string.sub(reg_b, -2, -1) == "^@" then
+              vim.fn.setreg("b", string.sub(reg_b, 1, -3))
+            end
 
-			if string.sub(vim.fn.getcmdline(), 1, 15) == "ObsidianLinkNew" then
-				return '<CR>f|ldt]h"bp'
-			else
-				return "<CR>"
-			end
-		end, { expr = true })
+            -- Restore link text
+            vim.api.nvim_feedkeys(enter_key .. 'f|l"_dt]h"bp', "n", false)
+
+            -- Restore active register
+            vim.fn.setreg("", prev_reg)
+          else
+            vim.api.nvim_feedkeys(enter_key, "n", false)
+          end
+        end)
+      end
+    })
 	end,
 }
