@@ -20,20 +20,21 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		config = function()
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			-- local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			-- local lspconfig = require("lspconfig")
 
-			local lspconfig = require("lspconfig")
-
-			lspconfig.lua_ls.setup({
-				capabilities = capabilities,
+			vim.lsp.enable({
+				"lua_ls",
+				"ts_ls",
+				"bashls",
+				"pyright",
+				"cssls",
+				"html",
+				"eslint",
+				"emmet_language_server",
+				"texlab",
 			})
-
-			lspconfig.ts_ls.setup({
-				capabilities = capabilities,
-			})
-
-			lspconfig.emmet_language_server.setup({
-				capabilities = capabilities,
+			vim.lsp.config("emmet_language_server", {
 				filetypes = {
 					"css",
 					"eruby",
@@ -53,32 +54,39 @@ return {
 				},
 			})
 
-			lspconfig.bashls.setup({
-				capabilities = capabilities,
+			vim.lsp.config("texlab", {
+				filetypes = {
+					"tex",
+					"plaintex",
+					"bib",
+					-- "markdown",
+				},
 			})
 
-			lspconfig.pyright.setup({
-				capabilities = capabilities,
-			})
+			vim.diagnostic.config({ virtual_text = true })
 
-			lspconfig.cssls.setup({
-				capabilities = capabilities,
-			})
+			local hover = vim.lsp.buf.hover
+			---@diagnostic disable-next-line: duplicate-set-field
+			vim.lsp.buf.hover = function()
+				return hover({
+					border = "rounded",
+					max_width = math.floor(vim.o.columns * 0.7),
+					max_height = math.floor(vim.o.lines * 0.7),
+				})
+			end
 
-			lspconfig.html.setup({
-				capabilities = capabilities,
-			})
+			vim.keymap.set("n", "gK", function()
+				local new_config = not vim.diagnostic.config().virtual_text
+				vim.diagnostic.config({ virtual_text = new_config })
+			end, { desc = "Toggle diagnostic virtual_text" })
 
-			lspconfig.eslint.setup({
-				capabilities = capabilities,
-			})
-
-			vim.keymap.set("n", "K", function()
-				vim.lsp.buf.hover({ border = "rounded", max_height = 25, max_width = 100 })
+			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
+			vim.keymap.set("n", "<leader>df", function()
+				vim.diagnostic.open_float({ border = "rounded" })
 			end, {})
 			vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
 			vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
-      vim.keymap.set({"n","v"}, "<leader>rn", vim.lsp.buf.rename, {})
+			vim.keymap.set({ "n", "v" }, "<leader>rn", vim.lsp.buf.rename, {})
 		end,
 	},
 }
