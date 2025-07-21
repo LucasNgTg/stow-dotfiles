@@ -1,8 +1,19 @@
 {
     "diagnostics.globals": [
-        "vim"
+        "vim",
+        "s",
+        "f",
+        "i",
+        "fmta",
+        "fmt",
+        "rep",
+        "t",
+        "sn",
+        "c",
+        "d"
     ],
     "diagnostics.disable": [
         "param-type-mismatch"
-    ]
+    ],
+    "completion.autoRequire": false
 }
