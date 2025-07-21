@@ -1,6 +1,7 @@
 return {
 	"Jezda1337/nvim-html-css",
 	dependencies = {
+		"neovim/nvim-lspconfig",
 		"hrsh7th/nvim-cmp",
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-lua/plenary.nvim",
@@ -22,10 +23,10 @@ return {
 			},
 			handlers = {
 				definition = {
-					bind = "<leader>l",
+					bind = "gd",
 				},
 				hover = {
-					bind = "<leader>k",
+					bind = "K",
 					wrap = true,
 					border = "rounded",
 					position = "cursor",
@@ -34,8 +35,7 @@ return {
 			documentation = {
 				auto_show = true,
 			},
-			style_sheets = {
-			},
+			style_sheets = {},
 			notify = false,
 		})
 	end,
