@@ -1,13 +1,25 @@
 local utils = require("luasnippets.utils")
-local auto = {}
 
-local common_triggers = {
+local common_captures = {
 	"(\\?[%w]+\\?^%w)",
 	"(\\?[%w]+\\?_%w)",
 	"(\\?[%w]+\\?^{%w*})",
 	"(\\?[%w]+\\?_{%w*})",
 	"(\\?%w+)",
-	"%((.*)%)",
+	"(%b())",
+}
+
+local common_triggers = {
+	{
+		trig = "/",
+		name = "auto fraction",
+		snip = "\\frac{<>}{<>}<>",
+	},
+	{
+		trig = ":!",
+		name = "auto binomial",
+		snip = "\\binom{<>}{<>}<>",
+	},
 }
 
 local vector_triggers = {
@@ -16,7 +28,7 @@ local vector_triggers = {
 	"([%a]_.),%.",
 }
 
-local misc_snip = {
+local auto = {
 	s({
 		trig = "_-",
 		name = "subscript parentheses",
@@ -42,48 +54,6 @@ local misc_snip = {
 			{ i(1), i(0), rep(1) }
 		)
 	),
-	s({
-		trig = "<=",
-		name = "leq",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\leq ") }),
-	s({
-		trig = ">=",
-		name = "geq",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\geq ") }),
-	s({
-		trig = "<<",
-		name = "leq",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\ll ") }),
-	s({
-		trig = ">>",
-		name = "gg",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\gg ") }),
-	s({
-		trig = "=>",
-		name = "implies",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\implies ") }),
-	s({
-		trig = "->",
-		name = "to",
-		condition = function()
-			return utils.is_math(true, true)
-		end,
-	}, { t("\\to ") }),
 	s(
 		{
 			trig = "([%a])(%d)",
@@ -155,34 +125,12 @@ local misc_snip = {
 			i(0),
 		})
 	),
-	s({
-		trig = "@=",
-		name = "equiv",
-		condition = function()
-			return utils.is_math(false, false)
-		end,
-	}, { t("\\equiv ") }),
-	s({
-		trig = "!=",
-		name = "not equal",
-		condition = function()
-			return utils.is_math(false, false)
-		end,
-	}, { t("\\neq ") }),
-	s({
-		trig = "≃",
-		name = "approx",
-		condition = function()
-			return utils.is_math(false, false)
-		end,
-	}, { t("\\approx ") }),
 	s(
 		{
 			trig = "&=",
 			name = "aligned equal",
 			condition = function()
-				return utils.is_math(false, false)
-					and vim.fn.col(".") == vim.fn.col("$")
+				return utils.is_math(false, false) and vim.fn.col(".") == vim.fn.col("$")
 			end,
 		},
 		fmta("&= <> \\\\<>", {
@@ -191,35 +139,7 @@ local misc_snip = {
 		})
 	),
 	s({
-		trig = "@8",
-		name = "infinity",
-		condition = function()
-			return utils.is_math(false, false)
-		end,
-	}, { t("\\infty") }),
-	s({
-		trig = "**",
-		name = "cdot",
-		condition = function()
-			return utils.is_math(true, false)
-		end,
-	}, { t("\\cdot") }),
-	s({
-		trig = "xx",
-		name = "cross",
-		condition = function()
-			return utils.is_math(true, false)
-		end,
-	}, { t("\\times") }),
-	s({
-		trig = "@sq",
-		name = "square root",
-		condition = function()
-			return utils.is_math(true, false)
-		end,
-	}, fmta("\\sqrt{<>}<>", { i(1), i(0) })),
-	s({
-		trig = "@nr",
+		trig = "\\nr",
 		name = "n root",
 		condition = function()
 			return utils.is_math(true, false)
@@ -249,14 +169,14 @@ local misc_snip = {
 		)
 	),
 	s({
-		trig = "@ru",
+		trig = "\\ru",
 		name = "xrightarrow under and over",
 		condition = function()
 			return utils.is_math(true, true)
 		end,
 	}, fmta("\\xrightarrow[<>]{<>}<>", { i(1), i(2), i(0) })),
 	s({
-		trig = "@ro",
+		trig = "\\ro",
 		name = "xrightarrow over",
 		condition = function()
 			return utils.is_math(true, true)
@@ -290,60 +210,68 @@ local misc_snip = {
 			return utils.is_math(true, true)
 		end,
 	}, fmta("\\frac{d<>}{d<>}", { i(1, "y"), i(2, "x") })),
+  s({
+    trig = "log(%d+) ",
+    name = "log",
+    wordTrig = false,
+    regTrig = true,
+    condition = function ()
+      return utils.is_math(true, true)
+    end,
+  }, fmta("\\log_{<>}{<>}<>", {
+      f(function (_, snip)
+        return snip.captures[1]
+      end),
+      i(1),
+      i(0),
+    })),
 }
 
--- add misc snippets
-for _, v in ipairs(misc_snip) do
-	table.insert(auto, v)
-end
-
--- add fraction snippets
+-- add common snippets
 for _, trig in ipairs(common_triggers) do
-	table.insert(
-		auto,
-		s(
-			{
-				trig = trig .. "/",
-				name = "auto fraction",
+	for _, capt in ipairs(common_captures) do
+		table.insert(
+			auto,
+			s({
+				trig = capt .. trig.trig,
+				name = trig.name,
 				regTrig = true,
 				wordTrig = false,
 				condition = function()
 					return utils.is_math(true, false)
 				end,
-			},
-			fmta("\\frac{<>}{<>}<>", {
-				f(function(_, snip)
-					return snip.captures[1]
-				end),
-				i(1),
-				i(0),
-			})
+			}, fmta(trig.snip, {
+          f(function (_, snip)
+            return snip.captures[1]
+          end),
+          i(1),
+          i(0)
+        }))
 		)
-	)
+	end
 end
 
--- add underset snippets
-for _, trig in ipairs(common_triggers) do
+for _, capt in ipairs(common_captures) do
 	table.insert(
 		auto,
-		s(
-			{
-				trig = trig .. "_]",
-				name = "auto underset",
-				regTrig = true,
-				wordTrig = false,
-				condition = function()
-					return utils.is_math(true, false)
-				end,
-			},
-			fmta("\\underset{<>}{<>}<>", {
-				i(1),
-				f(function(_, snip)
-					return snip.captures[1]
-				end),
-				i(0),
-			})
-		)
+		s({
+			trig = capt .. "_]",
+			name = "auto underset",
+			regTrig = true,
+			wordTrig = false,
+			condition = function()
+				return utils.is_math(true, false)
+			end,
+		}, fmta("\\underset{<>}{<>}<>", {
+        i(1),
+        f(function (_, snip)
+          if capt == "(%b())" then
+            return string.sub(snip.captures[1], 2, -2)
+          end
+          return snip.captures[1]
+        end),
+        i(0)
+      }))
 	)
 end
 

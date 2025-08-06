@@ -1,7 +1,7 @@
 local utils = require("luasnippets.utils")
 local auto = {}
 
-local tex_fns = { "sin", "cos", "tan", "sec", "csc", "cot", "ce", "mathrm" }
+local tex_fns = { "sin", "cos", "tan", "sec", "csc", "cot", "ce", "ln", "log" }
 local tex_fn_aliases = {
 	{
 		alias = "asin",
@@ -15,6 +15,14 @@ local tex_fn_aliases = {
 		alias = "atan",
 		fn = "arctan",
 	},
+  {
+    alias = "sq",
+    fn = "sqrt"
+  },
+  {
+    alias = "rm",
+    fn = "mathrm"
+  }
 }
 
 -- add literal functions
@@ -31,6 +39,7 @@ for _, v in ipairs(tex_fns) do
 	)
 end
 
+-- add functions with aliases
 for _, v in ipairs(tex_fn_aliases) do
 	table.insert(
 		auto,
