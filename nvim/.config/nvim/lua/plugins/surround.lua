@@ -5,7 +5,14 @@ return {
 	config = function()
 		local surr_utils = require("nvim-surround.config")
 
-		local envs = {
+    local tex_aliases = {
+      x = "xcancel",
+      ["-"] = "cancel",
+      box = "Aboxed",
+      tt = "text"
+    }
+
+		local env_aliases = {
 			ali = "aligned",
 			gat = "gathered",
 			arr = "array",
@@ -42,9 +49,17 @@ return {
 				["x"] = {
 					add = function()
 						local input = surr_utils.get_input("Enter LaTeX method: ")
+            local tex_fn
+
 						if input then
+							if tex_aliases[input] then
+                tex_fn = tex_aliases[input]
+              else
+                tex_fn = input
+							end
+
 							return {
-								{ "\\" .. input .. "{" },
+								{ "\\" .. tex_fn .. "{" },
 								{ "}" },
 							}
 						end
@@ -55,8 +70,15 @@ return {
 						target = [[^\([^\{}]-)()%b{}()()$]],
 						replacement = function()
 							local input = surr_utils.get_input("Enter LaTeX method: ")
+              local tex_fn
+
 							if input then
-								return { { input }, { "" } }
+                if tex_aliases[input] then
+                  tex_fn = tex_aliases[input]
+                else
+                  tex_fn = input
+                end
+								return { { tex_fn }, { "" } }
 							end
 						end,
 					},
@@ -67,8 +89,8 @@ return {
 						local env
 
 						if input then
-							if envs[input] then
-								env = envs[input]
+							if env_aliases[input] then
+								env = env_aliases[input]
 							else
 								env = input
 							end
@@ -84,8 +106,8 @@ return {
 							local env
 
 							if input then
-								if envs[input] then
-									env = envs[input]
+								if env_aliases[input] then
+									env = env_aliases[input]
 								else
 									env = input
 								end

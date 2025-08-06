@@ -55,17 +55,68 @@ return {
 						}
 
 						vim.ui.select({
-							"1. Absolute path: " .. results[1],
-							"2. Path relative to CWD: " .. results[2],
-							"3. Path relative to HOME: " .. results[3],
-							"4. Filename: " .. results[4],
-							"5. Filename without extension: " .. results[5],
-							"6. Extension of the filename: " .. results[6],
-						}, { prompt = "Choose to copy to clipboard:" }, function(choice)
-							local i = tonumber(choice:sub(1, 1))
-							local result = results[i]
-							vim.fn.setreg('+', result)
-							vim.notify("Copied: " .. result)
+							"Absolute path: " .. results[1],
+							"Path relative to CWD: " .. results[2],
+							"Path relative to HOME: " .. results[3],
+							"Filename: " .. results[4],
+							"Filename without extension: " .. results[5],
+							"Extension of the filename: " .. results[6],
+						}, { prompt = "Choose to copy to clipboard:" }, function(_, idx)
+							if idx then
+								local result = results[idx]
+								vim.fn.setreg("+", result)
+								vim.notify("Copied: " .. result)
+							end
+						end)
+					end,
+					["gY"] = function(state)
+						local node = state.tree:get_node()
+						local filepath = node:get_id()
+						local filename = node.name
+						local modify = vim.fn.fnamemodify
+
+						local results = {
+							filepath,
+							modify(filepath, ":."),
+							modify(filepath, ":~"),
+							filename,
+							modify(filename, ":r"),
+							modify(filename, ":e"),
+						}
+
+						vim.ui.select({
+							"Absolute path: " .. results[1],
+							"Path relative to CWD: " .. results[2],
+							"Path relative to HOME: " .. results[3],
+							"Filename: " .. results[4],
+							"Filename without extension: " .. results[5],
+							"Extension of the filename: " .. results[6],
+						}, { prompt = "Choose to copy to clipboard:" }, function(_, copy_idx)
+							if copy_idx then
+
+								local result = results[copy_idx]
+								vim.fn.setreg("+", result)
+								vim.notify("Copied: " .. result)
+								local cp_path = vim.fn.getreg("+")
+								local link = "[" .. vim.fn.fnamemodify(cp_path, ":t") .. "](" .. cp_path .. ")"
+
+								vim.ui.select({
+									"Raw: " .. results[copy_idx],
+									"Markdown Link: " .. link,
+									"Markdown Image: !" .. link,
+								}, { prompt = "Choose to paste:" }, function(_, paste_idx)
+									if paste_idx then
+										require("neo-tree.command").execute({ action = "close" })
+										if paste_idx == 1 then
+											vim.api.nvim_put({ results[copy_idx] }, "b", true, true)
+										elseif paste_idx == 2 then
+											vim.api.nvim_put({ link }, "b", true, true)
+										elseif paste_idx == 3 then
+											vim.api.nvim_put({ "!" .. link }, "b", true, true)
+										end
+									end
+								end)
+							end
 						end)
 					end,
 				},

@@ -10,7 +10,8 @@
         "t",
         "sn",
         "c",
-        "d"
+        "d",
+        "ai"
     ],
     "diagnostics.disable": [
         "param-type-mismatch"

@@ -8,9 +8,12 @@ return {
 		local cond = require("nvim-autopairs.conds")
 
 		npairs.setup({
-			check_ts = false,
+			check_ts = true,
 			ignored_next_char = [=[[%w%%%'%[%"%.%`]]=],
-			map_cr = true,
+			enable_check_bracket_line = false,
+			ts_config = {
+				lua = { "string" },
+			},
 		})
 
 		npairs.add_rules({
@@ -72,16 +75,6 @@ return {
 					end),
 			})
 		end
-
-		-- local ts_conds = require("nvim-autopairs.ts-conds")
-		-- npairs.add_rules({
-		-- 	Rule("{", "},", "lua")
-		-- 		:with_pair(ts_conds.is_ts_node({ "table_constructor" })),
-		-- 	Rule("'", "',", "lua")
-		-- 		:with_pair(ts_conds.is_ts_node({ "table_constructor" })),
-		-- 	Rule('"', '",', "lua")
-		-- 		:with_pair(ts_conds.is_ts_node({ "table_constructor" })),
-		-- })
 
 		vim.api.nvim_set_keymap(
 			"i",

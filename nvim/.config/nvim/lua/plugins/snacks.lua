@@ -47,6 +47,9 @@ return {
 				sources = {
 					files = {
 						layout = "telescope",
+						matcher = {
+							sort_empty = true,
+						},
 					},
 					grep = {
 						layout = "telescope",
@@ -56,9 +59,9 @@ return {
 					},
 					buffers = {
 						layout = "dropdown",
-						on_show = function()
-							vim.cmd.stopinsert()
-						end,
+						matcher = {
+							frecency = false,
+						},
 					},
 					qflist = {
 						layout = "ivy_split",
@@ -66,11 +69,35 @@ return {
 							vim.cmd.stopinsert()
 						end,
 					},
+					marks = {
+						layout = "dropdown",
+						on_show = function()
+							vim.cmd.stopinsert()
+						end,
+						matcher = {
+							frecency = false,
+						},
+					},
+					loclist = {
+						layout = "ivy_split",
+						on_show = function()
+							vim.cmd.stopinsert()
+						end,
+					},
+					icons = {
+						layout = "select",
+					},
+					recent = {
+						matcher = {
+							frecency = false,
+						},
+					},
 				},
 				win = {
 					input = {
 						keys = {
 							["<C-q>"] = { "qflist_picker", mode = { "n", "i" } },
+							["<C-l>"] = { "loclist_picker", mode = { "n", "i" } },
 						},
 					},
 				},
@@ -79,6 +106,11 @@ return {
 						Snacks.picker.actions.qflist(picker)
 						vim.cmd("cclose")
 						Snacks.picker.qflist()
+					end,
+					loclist_picker = function(picker)
+						Snacks.picker.actions.loclist(picker)
+						vim.cmd("lclose")
+						Snacks.picker.loclist()
 					end,
 				},
 			},
@@ -104,10 +136,12 @@ return {
 		vim.keymap.set("n", "<leader>es", Snacks.picker.grep_buffers, {})
 		vim.keymap.set("n", "<leader>ew", Snacks.picker.lines, {})
 		vim.keymap.set("n", "<leader>ez", Snacks.picker.zoxide, {})
+		vim.keymap.set("n", "<leader>em", Snacks.picker.marks, {})
+		vim.keymap.set("n", "<leader>eg", Snacks.picker.git_status, {})
 
 		vim.keymap.set("n", "<leader>ii", Snacks.picker.icons, {})
 		vim.keymap.set("n", "<leader>qf", function()
-      vim.cmd("cclose")
+			vim.cmd("cclose")
 			Snacks.picker.qflist()
 		end, {})
 		vim.keymap.set("n", "<leader>vh", Snacks.picker.help, {})

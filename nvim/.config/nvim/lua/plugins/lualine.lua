@@ -38,8 +38,8 @@ return {
 					{ "diagnostics" },
 					{
 						obsidianWorkspace,
-						color = { fg = "#c4a7e7" },
-						icon = { "󰂺", align = "left", color = { fg = "#c4a7e7" } },
+						color = { fg = nil },
+						icon = { "󰂺", align = "left", color = { fg = nil } },
 					},
 				},
 				lualine_c = {
