@@ -1,3 +1,55 @@
+-- Indentation
+vim.cmd("set expandtab")
+vim.cmd("set autoindent")
+vim.cmd("set tabstop=2")
+vim.cmd("set softtabstop=2")
+vim.cmd("set shiftwidth=2")
+
+-- Enable colors
+vim.cmd("set termguicolors")
+
+-- Keep cursor centralized and display relative line numbers
+vim.cmd("set scrolloff=8")
+vim.cmd("set rnu")
+
+-- Line wrapping
+vim.cmd("set wrap")
+vim.cmd("set linebreak")
+vim.cmd("set breakindent")
+
+-- Allow WORD motions
+vim.cmd("set iskeyword&")
+
+vim.cmd("set conceallevel=1")
+
+-- Disable markdown indentation
+vim.g.markdown_recommended_style = 0
+
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+	pattern = "*.md",
+	callback = function()
+		vim.cmd("set formatoptions+=ro")
+	end,
+})
+
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+	pattern = "*.css",
+	callback = function()
+		vim.cmd("set formatoptions-=ro")
+	end,
+})
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+-- Display line number
+vim.wo.number = true
+
+vim.o.foldmethod = "marker"
+vim.o.foldlevelstart = 99
+
+vim.o.gdefault = true
+
 require("config.lazy")
 
 function Transparent(color)

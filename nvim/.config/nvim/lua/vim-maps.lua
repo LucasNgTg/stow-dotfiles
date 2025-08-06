@@ -1,53 +1,3 @@
--- Indentation
-vim.cmd("set expandtab")
-vim.cmd("set autoindent")
-vim.cmd("set tabstop=2")
-vim.cmd("set softtabstop=2")
-vim.cmd("set shiftwidth=2")
-
--- Enable colors
-vim.cmd("set termguicolors")
-
--- Keep cursor centralized and display relative line numbers
-vim.cmd("set scrolloff=8")
-vim.cmd("set rnu")
-
--- Line wrapping
-vim.cmd("set wrap")
-vim.cmd("set linebreak")
-vim.cmd("set breakindent")
-
--- Allow WORD motions
-vim.cmd("set iskeyword&")
-
-vim.cmd("set conceallevel=1")
-
--- Disable markdown indentation
-vim.g.markdown_recommended_style = 0
-
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-	pattern = "*.md",
-	callback = function()
-		vim.cmd("set formatoptions+=ro")
-	end,
-})
-
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-	pattern = "*.css",
-	callback = function()
-		vim.cmd("set formatoptions-=ro")
-	end,
-})
-
-vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
-
--- Display line number
-vim.wo.number = true
-
-vim.o.foldmethod = "marker"
-vim.o.foldlevelstart = 99
-
 -- New line in normal mode
 local function insertNewLine(direction)
 	for _ = 1, vim.v.count1 do
@@ -64,7 +14,6 @@ vim.keymap.set("n", "<leader>o", function()
 	insertNewLine(1)
 end, {})
 
--- Vscode-like tab
 local skip_chars = {
 	["("] = true,
 	[")"] = true,
@@ -80,30 +29,44 @@ local skip_chars = {
 	["´"] = true,
 	[" "] = true,
 	["*"] = true,
+	[","] = true,
+	[";"] = true,
 }
 
+-- Vscode-like tab
 vim.keymap.set("i", "<Tab>", function()
-	local prev_indent = vim.fn.indent(vim.fn.prevnonblank(vim.fn.line(".")))
+	local curr_line_nr = vim.fn.line(".")
+	local curr_col_nr = vim.fn.col(".")
 	local curr_line = vim.fn.getline(".")
-	local curr_col = vim.fn.col(".")
 
-	if vim.fn.strlen(vim.fn.getline(".")) == 0 and prev_indent ~= 0 then
-		return string.rep(" ", prev_indent)
+	local prev_indent = vim.fn.indent(vim.fn.prevnonblank(curr_line_nr))
+	local ts_indent = require("nvim-treesitter.indent").get_indent(curr_line_nr)
+
+	if vim.fn.strlen(vim.fn.getline(".")) == 0 then
+		if ts_indent > 0 then
+			return string.rep(" ", ts_indent)
+		end
+		if prev_indent > 0 then
+			return string.rep(" ", prev_indent)
+		end
+    return "<Tab>"
 	end
 
-	if skip_chars[curr_line:sub(curr_col, curr_col)] then
+	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
 		return "<Right>"
 	end
+
 	return "<Tab>"
 end, { expr = true })
 
 vim.keymap.set("i", "<S-Tab>", function()
 	local curr_line = vim.fn.getline(".")
-	local curr_col = vim.fn.col(".") - 1
+	local curr_col_nr = vim.fn.col(".") - 1
 
-	if skip_chars[curr_line:sub(curr_col, curr_col)] then
+	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
 		return "<Left>"
 	end
+
 	return "<Tab>"
 end, { expr = true })
 
@@ -155,7 +118,6 @@ vim.keymap.set("v", "<", "<gv")
 -- Move between buffers
 vim.keymap.set("n", "<TAB>", ":bn<CR>", { silent = true })
 vim.keymap.set("n", "<S-TAB>", ":bp<CR>", { silent = true })
--- vim.keymap.set("n", "<leader>td", ":bd<CR>", { silent = true })
 
 vim.keymap.set("n", "<leader>ww", ":w<CR>")
 vim.keymap.set("n", "<leader>wa", ":wa<CR>")
@@ -163,21 +125,39 @@ vim.keymap.set("n", "<leader>wa", ":wa<CR>")
 -- Replace only in block
 vim.keymap.set("v", "<leader>sr", ":s/\\%V")
 
--- Paste image from copied path in markdown
+-- Paste from clipboard as markdown link
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	pattern = "*.md",
 	callback = function()
 		vim.keymap.set("n", "<leader>pi", function()
-			local cp_path = vim.fn.getreg("+")
-			local img = "![" .. vim.fn.fnamemodify(cp_path, ":t") .. "](" .. cp_path .. ")"
+			local clipboard = vim.fn.getreg("+")
+			local link
+			local path_formatted = vim.fn.fnamemodify(clipboard, ":t")
 
-			return "a" .. img .. "<Esc>"
-		end, { expr = true })
+			if path_formatted ~= "" then
+				link = "[" .. path_formatted .. "](" .. clipboard .. ")"
+			else
+				link = "[" .. clipboard .. "](" .. clipboard .. ")"
+			end
+
+			vim.api.nvim_put({ link }, "b", true, false)
+		end)
 	end,
 })
 
-vim.keymap.set({ "i", "s" }, "<C-h>", "<Left>", { noremap = true })
-vim.keymap.set({ "i", "s" }, "<C-l>", "<Right>", { noremap = true })
+-- Select mode maps
 vim.keymap.set("s", "<BS>", "<C-g>s", { noremap = true })
 vim.keymap.set("s", "<CR>", "<C-g>o<Esc>a", { noremap = true })
 vim.keymap.set("s", "<S-CR>", "<Esc>i", { noremap = true })
+
+vim.keymap.del("s", "J")
+vim.keymap.del("s", "K")
+vim.keymap.del("s", "0")
+
+-- Marks
+vim.keymap.set("n", "<leader>md", function()
+	vim.cmd("delmarks!")
+	vim.notify("Local marks deleted")
+end, { silent = true })
+vim.keymap.set("n", "'", "`", {})
+vim.keymap.set("n", "<leader>'", "'", {})
