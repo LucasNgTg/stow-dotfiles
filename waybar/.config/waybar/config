@@ -1,7 +1,7 @@
 // -*- mode: jsonc -*-
 {
     // "layer": "top", // Waybar at top layer
-    "margin-top": 6,
+    "margin-top": 5,
     "position": "top", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
@@ -16,7 +16,6 @@
         "pulseaudio#output",
         "custom/audio-separator",
         "pulseaudio#input"
-        // "custom/media"
     ],
     "modules-center": [
         "hyprland/workspaces"
@@ -43,14 +42,14 @@
     },
     "clock": {
         "tooltip-format": "<tt>{calendar}</tt>",
-        "format": "  {:%H:%M}",
-        "format-alt": "   {:%a - %d/%m/%Y}",
+        "format": " {:%H:%M}",
+        "format-alt": " {:%a - %d/%m/%Y}",
         "calendar": {
             "format": {
-                "months": "<span color='#9ccfd8'><b>{}</b></span>",
-                "weekdays": "<span color='#f6c177'><b>{}</b></span>",
-                "days": "<span color='#908caa'>{}</span>",
-                "today": "<span color='#e0def4'><b>{}</b></span>"
+                "months": "<span color='#9ccfd8' font-family='JetBrainsMono Nerd Font'><b>{}</b></span>",
+                "weekdays": "<span color='#f6c177' font-family='JetBrainsMono Nerd Font'><b>{}</b></span>",
+                "days": "<span color='#908caa' font-weight='400' font-family='JetBrainsMono Nerd Font'>{}</span>",
+                "today": "<span color='#e0def4' font-family='JetBrainsMono Nerd Font'><b>{}</b></span>"
             },
             "mode-mon-col": 3,
             "on-scroll": 1
@@ -63,49 +62,50 @@
         }
     },
     "disk": {
-        "format": "   {percentage_used}%",
+        "format": " {percentage_used}%",
         "tooltip-format": "{used}/{total}"
     },
     "cpu": {
-        "format": "   {usage}%",
+        "format": " {usage}%",
         "tooltip-format": "{usage0}\n{usage1}\n{usage2}\n{usage3}"
     },
     "memory": {
-        "format": "   {}%",
+        "format": " {}%",
         "tooltip-format": "RAM: {used:0.1f}/{total:0.1f}Gib used ({percentage}%)\nSWAP: {swapUsed:0.1f}/{swapTotal:0.1f}Gib used ({swapPercentage}%)"
     },
     "backlight": {
         "device": "intel_backlight",
-        "format": "{icon}  {percent}%",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+        "format": "{icon} {percent}%",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "tooltip": false
     },
     "battery": {
         "states": {
-            // "good": 95,
+            "good": 95,
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon}   {capacity}% ",
-        "format-full": "{icon}   {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}% ",
-        "format-alt": "{icon}  {time}",
+        "format": "{icon} {capacity}% ",
+        "format-full": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}% ",
+        "format-alt": "{icon} {time}",
         "format-icons": ["", "", "", "", ""]
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "    ({signalStrength}%)",
+        "format-wifi": " ({signalStrength}%)",
         "format-ethernet": "󰈁 Ethernet",
-        "format-linked": "󰈁  {ifname} (No IP)",
-        "format-disconnected": "   Disconnected",
+        "format-linked": "󰈁 {ifname} (No IP)",
+        "format-disconnected": " Disconnected",
         "format-alt": "{ifname}: {ipaddr}/{cidr}",
-        "tooltip-format": "󰈁  {ifname} via {gwaddr}",
+        "tooltip-format": "󰈁 {ifname} via {gwaddr}",
         "tooltip-format-ethernet": "{ipaddr}/{cidr}",
         "tooltip-format-wifi": "{essid}",
         "tooltip-forma-disconnected": "Disconnected"
     },
     "pulseaudio#output": {
-        "format": "{icon}   {volume}% ",
+        "format": "{icon} {volume}% ",
         "format-bluetooth": "{icon}   {volume}% ",
         "format-bluetooth-muted": "󰝟  {icon} ",
         "format-muted": "󰝟 ",
@@ -131,22 +131,10 @@
         "on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
         "max-volume": 10
     },
-    // "custom/media": {
-        // "format": "{icon} {text}",
-        // "return-type": "json",
-        // "max-length": 40,
-        // "format-icons": {
-            // "spotify": "",
-            // "default": "🎜"
-        // },
-        // "escape": true,
-        // "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-    // },
     "tray": {
         "icon-size": 20,
         "spacing": 10,
-        "reverse-direction": true
+        "reverse-direction": true,
     },
     "custom/power": {
         "format" : "󰐥",
