@@ -30,9 +30,8 @@ local function get_bullet()
 			local alternate = math.fmod(k, 2) + 1
 
 			-- If starting a new list, change bullet
-      -- Check if previous line is empty
+			-- Check if previous line is empty
 			if #vim.fn.getline(curr_line - 1) == 0 then
-
 				-- If between two lists, use a third bullet
 				if
 					next_line ~= 0
@@ -48,7 +47,7 @@ local function get_bullet()
 		end
 	end
 
-  -- If next line is empty and there is a list, start a new list
+	-- If next line is empty and there is a list, start a new list
 	if next_line ~= 0 and #vim.fn.getline(curr_line + 1) == 0 and vim.fn.getline(next_line):sub(1, 1) == bullets[1] then
 		return bullets[2]
 	end
@@ -81,7 +80,7 @@ local function recursive_table(captures, row)
 	)
 end
 
-return {
+local manual = {
 	s({
 		trig = "i",
 	}, fmta("*<>*<>", { i(1), i(0) })),
@@ -91,6 +90,19 @@ return {
 	s({
 		trig = "bi",
 	}, fmta("***<>***<>", { i(1), i(0) })),
+	s(
+		{
+			trig = "cb",
+		},
+		fmta(
+			[[
+      ```<>
+      <>
+      ```
+      ]],
+			{ i(1, "language"), i(0) }
+		)
+	),
 	s({
 		trig = "(%d)tb",
 		regTrig = true,
@@ -148,7 +160,9 @@ return {
 			return recursive_table(snip.captures[1], 2)
 		end, {}),
 	}),
-}, {
+}
+
+local auto = {
 	-- Second table: autosnippets
 	s({
 		trig = ";;(.)",
@@ -189,3 +203,15 @@ return {
 		i(0),
 	}),
 }
+
+for i = 1, 6 do
+	table.insert(
+		manual,
+		s({
+			trig = "h" .. i,
+			name = "h" .. i,
+		}, { t(string.rep("#", i)), t(" ") })
+	)
+end
+
+return manual, auto
