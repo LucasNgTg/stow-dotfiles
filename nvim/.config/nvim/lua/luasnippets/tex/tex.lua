@@ -1,11 +1,15 @@
 local utils = require("luasnippets.utils")
 
 local common_captures = {
+  "(%d+,%d+)",
+  "(%d+.%d+)",
 	"(\\?[%w]+\\?^%w)",
 	"(\\?[%w]+\\?_%w)",
-	"(\\?[%w]+\\?^{%w*})",
-	"(\\?[%w]+\\?_{%w*})",
+	"(\\?[%w]+\\?^%b{})",
+	"(\\?[%w]+\\?_%b{})",
 	"(\\?%w+)",
+	"(\\[%w]+%b{})",
+	"(\\[%w]+%b{}%b{})",
 	"(%b())",
 }
 
@@ -16,7 +20,7 @@ local common_triggers = {
 		snip = "\\frac{<>}{<>}<>",
 	},
 	{
-		trig = ":!",
+		trig = ":/",
 		name = "auto binomial",
 		snip = "\\binom{<>}{<>}<>",
 	},
@@ -24,7 +28,7 @@ local common_triggers = {
 
 local vector_triggers = {
 	"([%a]),%.",
-	"([%a]_{.*}),%.",
+	"([%a]_%b{}),%.",
 	"([%a]_.),%.",
 }
 
@@ -152,22 +156,13 @@ local auto = {
 			return utils.is_math(true, false)
 		end,
 	}, fmta("\\text{<>}<>", { i(1), i(0) })),
-	s(
-		{
-			trig = "@-",
-			name = "hline",
-			condition = function()
-				return utils.is_math(true, true)
-			end,
-		},
-		fmta(
-			[[
-      \\hline
-      <>
-      ]],
-			{ i(0) }
-		)
-	),
+	s({
+		trig = "@-",
+		name = "hline",
+		condition = function()
+			return utils.is_math(true, true)
+		end,
+	}, t("\\hline")),
 	s({
 		trig = "\\ru",
 		name = "xrightarrow under and over",
@@ -202,29 +197,39 @@ local auto = {
 		condition = function()
 			return utils.is_math(true, true)
 		end,
-	}, fmta("\\lim_{<> \\to <>} ", { i(1, "x"), i(2, "\\infty") })),
+	}, fmta("\\lim_{<> \\to <>}<> ", { i(1, "x"), i(2, "\\infty"), i(0) })),
 	s({
 		trig = "ddx",
 		name = "d/dx",
 		condition = function()
 			return utils.is_math(true, true)
 		end,
-	}, fmta("\\frac{d<>}{d<>}", { i(1, "y"), i(2, "x") })),
-  s({
-    trig = "log(%d+) ",
-    name = "log",
-    wordTrig = false,
-    regTrig = true,
-    condition = function ()
-      return utils.is_math(true, true)
-    end,
-  }, fmta("\\log_{<>}{<>}<>", {
-      f(function (_, snip)
-        return snip.captures[1]
-      end),
-      i(1),
-      i(0),
-    })),
+	}, fmta("\\frac{d<>}{d<>}<>", { i(1, "y"), i(2, "x"), i(0) })),
+	s(
+		{
+			trig = "log(%w+) ",
+			name = "log",
+			wordTrig = false,
+			regTrig = true,
+			condition = function()
+				return utils.is_math(true, true)
+			end,
+		},
+		fmta("\\log_{<>}{<>}<>", {
+			f(function(_, snip)
+				return snip.captures[1]
+			end),
+			i(1),
+			i(0),
+		})
+	),
+	s({
+		trig = "°",
+		name = "degree",
+		condition = function()
+			return utils.is_math(false, false)
+		end,
+	}, { t("^{\\circ}") }),
 }
 
 -- add common snippets
@@ -232,21 +237,27 @@ for _, trig in ipairs(common_triggers) do
 	for _, capt in ipairs(common_captures) do
 		table.insert(
 			auto,
-			s({
-				trig = capt .. trig.trig,
-				name = trig.name,
-				regTrig = true,
-				wordTrig = false,
-				condition = function()
-					return utils.is_math(true, false)
-				end,
-			}, fmta(trig.snip, {
-          f(function (_, snip)
-            return snip.captures[1]
-          end),
-          i(1),
-          i(0)
-        }))
+			s(
+				{
+					trig = capt .. trig.trig,
+					name = trig.name,
+					regTrig = true,
+					wordTrig = false,
+					condition = function()
+						return utils.is_math(true, false)
+					end,
+				},
+				fmta(trig.snip, {
+					f(function(_, snip)
+						if capt == "(%b())" then
+							return string.sub(snip.captures[1], 2, -2)
+						end
+						return snip.captures[1]
+					end),
+					i(1),
+					i(0),
+				})
+			)
 		)
 	end
 end
@@ -254,24 +265,27 @@ end
 for _, capt in ipairs(common_captures) do
 	table.insert(
 		auto,
-		s({
-			trig = capt .. "_]",
-			name = "auto underset",
-			regTrig = true,
-			wordTrig = false,
-			condition = function()
-				return utils.is_math(true, false)
-			end,
-		}, fmta("\\underset{<>}{<>}<>", {
-        i(1),
-        f(function (_, snip)
-          if capt == "(%b())" then
-            return string.sub(snip.captures[1], 2, -2)
-          end
-          return snip.captures[1]
-        end),
-        i(0)
-      }))
+		s(
+			{
+				trig = capt .. "_]",
+				name = "auto underset",
+				regTrig = true,
+				wordTrig = false,
+				condition = function()
+					return utils.is_math(true, false)
+				end,
+			},
+			fmta("\\underset{<>}{<>}<>", {
+				i(1),
+				f(function(_, snip)
+					if capt == "(%b())" then
+						return string.sub(snip.captures[1], 2, -2)
+					end
+					return snip.captures[1]
+				end),
+				i(0),
+			})
+		)
 	)
 end
 
