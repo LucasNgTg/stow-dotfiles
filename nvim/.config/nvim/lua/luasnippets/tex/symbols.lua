@@ -71,7 +71,7 @@ for _, v in ipairs(symbols) do
       trig = v.trig,
       name = v.name,
       condition = function()
-        return utils.is_math(true, true)
+        return utils.is_math(false, true)
       end,
     }, {
       t("\\" .. v.name .. " "),
