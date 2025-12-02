@@ -76,16 +76,16 @@ Notes:
 2) If you quit ranger without opening a file, this file
    will be removed and the save operation aborted.
 ' >"$path"
-    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" "$path"
+    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" \""$path"\"
 elif [ "$directory" = "1" ]; then
     # upload files from a directory
-    set -- --cwd-file="$out" "$path"
+    set -- --cwd-file="$out" \""$path"\"
 elif [ "$multiple" = "1" ]; then
     # upload multiple files
-    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" "$path"
+    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" \""$path"\"
 else
     # upload only 1 file
-    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" "$path"
+    set -- --chooser-file="$out" --cwd-file="$last_selected_path_cfg" \""$path"\"
 fi
 
 $termcmd $cmd "$@"
