@@ -24,9 +24,11 @@ return {
 							"mathtools",
 							"xcolor",
 							"mhchem",
+              "chemfig",
 							"cancel",
 							"siunitx",
 							"makecell",
+              "textcomp"
 						},
 					},
 				},
