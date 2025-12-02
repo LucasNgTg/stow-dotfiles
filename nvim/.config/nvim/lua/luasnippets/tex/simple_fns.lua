@@ -15,14 +15,14 @@ local tex_fn_aliases = {
 		alias = "atan",
 		fn = "arctan",
 	},
-  {
-    alias = "sq",
-    fn = "sqrt"
-  },
-  {
-    alias = "rm",
-    fn = "mathrm"
-  }
+	{
+		alias = "sq",
+		fn = "sqrt",
+	},
+	{
+		alias = "rm",
+		fn = "mathrm",
+	},
 }
 
 -- add literal functions
@@ -35,7 +35,7 @@ for _, v in ipairs(tex_fns) do
 			condition = function()
 				return utils.is_math(false, false)
 			end,
-		}, fmta("\\" .. v .. "{<>}", { i(0) }))
+		}, fmta("\\" .. v .. "{<>}<>", { i(1), i(0) }))
 	)
 end
 
@@ -49,7 +49,7 @@ for _, v in ipairs(tex_fn_aliases) do
 			condition = function()
 				return utils.is_math(false, false)
 			end,
-		}, fmta("\\" .. v.fn .. "{<>}", { i(0) }))
+		}, fmta("\\" .. v.fn .. "{<>}<>", { i(1), i(0) }))
 	)
 end
 
