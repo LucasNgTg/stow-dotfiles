@@ -7,26 +7,24 @@
 @define-color surface         rgba(31, 29, 46, 0.7);
 @define-color overlay         rgba(38, 35, 58, 0.7);
 
-@define-color muted           rgba(110, 106, 134, 0.7);
-@define-color subtle          rgba(144, 140, 170, 0.7);
-@define-color text            rgba(224, 222, 244, 0.7);
+@define-color muted           #6e6a86;
+@define-color subtle          #908caa;
+@define-color text            #e0def4;
 
-@define-color love            rgba(235, 111, 146, 0.7);
-@define-color gold            rgba(246, 193, 119, 0.7);
-@define-color rose            rgba(235, 188, 186, 0.7);
-@define-color pine            rgba(49, 116, 143, 0.7);
-@define-color foam            rgba(156, 207, 216, 0.7);
-@define-color iris            rgba(196, 167, 231, 0.7);
+@define-color love            #eb6f92;
+@define-color gold            #f6c177;
+@define-color rose            #ebbcba;
+@define-color pine            #31748f;
+@define-color foam            #9ccfd8;
+@define-color iris            #c4a7e7;
 
-@define-color highlightLow    rgba(33, 32, 46, 0.7);
-@define-color highlightMed    rgba(64, 61, 82, 0.7);
-@define-color highlightHigh   rgba(82, 79, 103, 0.7);
+@define-color highlightLow    #21202e;
+@define-color highlightMed    #403d52;
+@define-color highlightHigh   #524f67;
 
-@define-color gold-dawn       rgba(234, 157, 52, 0.7);
 /* 
 * Catppuccin
 */
 
-@define-color green           rgba(166, 227, 161, 0.7);
-@define-color maroon          rgba(230, 69, 83, 0.7);
-@define-color crust           rgba(17, 17, 27, 1);
+@define-color green           #a6e3a1;
+@define-color flamingo        #f2cdcd;

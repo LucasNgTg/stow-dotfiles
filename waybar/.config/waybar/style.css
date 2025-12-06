@@ -1,7 +1,7 @@
 @import "./palette.css";
 
 * {
-  font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+  font-family: JetBrainsMono Nerd Font;
   font-weight: 400;
   font-size: 13px;
 }
@@ -32,133 +32,175 @@ button:hover {
 #memory,
 #disk,
 #backlight,
+#mpris,
 #network,
 #pulseaudio,
 #wireplumber,
-#custom-media,
 #tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd,
-#keyboard-state,
+#workspaces,
+#custom-expand-icon,
 #custom-power {
-  font-family: JetBrainsMono Nerd Font;
   font-weight: 700;
-  padding: 0 14px;
-  color: #ffffff;
-  border-radius: 9999px;
-  margin: 0 6px;
-  transition: 0.2s;
-}
-
-.modules-left > widget:first-child > #workspaces {
-  margin-left: 4px;
-}
-
-.modules-right > widget:last-child > #workspaces {
-  margin-right: 4px;
-}
-
-#workspaces {
   background-color: @overlay;
-  padding: 0 8px;
-  border-radius: 10px;
-}
-
-#workspaces button {
-  padding: 0 4px;
-  background-color: transparent;
-  color: #ffffff;
-  box-shadow: none;
   transition: 0.2s;
+  border: 3px solid transparent;
+  padding: 0 3px;
 }
 
-#workspaces button:hover {
-  color: @subtle;
-}
-
-#workspaces button.urgent {
-  color: @love;
-}
 
 #window,
 #workspaces {
   margin: 0 4px;
 }
 
-#clock {
-  background-color: @highlightMed;
-}
-
-#clock:hover {
-  background-color: @highlightLow;
-}
-
-#battery {
-  background-color: @iris;
-  color: @crust;
-}
-
-#battery.charging,
-#battery.plugged {
-  background-color: @foam;
-  color: @crust;
-}
-
-@keyframes blink {
-  to {
-    background-color: @text-bright;
-    color: @crust;
-  }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
-#battery.critical:not(.charging) {
-  background-color: @love;
-  color: @text-bright;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: steps(12);
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
 label:focus {
   background-color: @crust;
 }
 
+tooltip {
+  background-color: rgba(25, 23, 36, 0.85);
+}
+
+tooltip label {
+  font-family: JetBrainsMono Nerd Font;
+  font-weight: 600;
+}
+
+/* -------------
+Left Modules
+--------------*/
+
+/* Hardware */
+
 #disk {
-  background-color: @green;
-  color: @crust;
+  color: @green;
+}
+
+#disk:hover {
+  border-bottom-color: @green;
 }
 
 #cpu {
-  background-color: @foam;
-  color: @crust;
+  color: @foam;
+}
+
+#cpu:hover {
+  border-bottom-color: @foam;
 }
 
 #memory {
-  background-color: @rose;
-  color: @crust;
+  color: @rose;
 }
 
+#memory:hover {
+  border-bottom-color: @rose;
+}
+
+/* Audiovisual */
+
 #backlight {
-  background-color: @muted;
+  color: @flamingo;
+}
+
+#backlight:hover {
+  border-bottom-color: @flamingo;
+}
+
+#pulseaudio.output {
+  color: @gold;
+}
+
+#pulseaudio.output:hover {
+  border-bottom-color: @gold;
+}
+
+#pulseaudio.input {
+  color: @iris;
+}
+
+#pulseaudio.input:hover {
+  border-bottom-color: @iris;
+}
+
+/* -------------
+Center Modules
+--------------*/
+
+#workspaces {
+  border-radius: 8px;
+  border: none;
+}
+
+#workspaces button:first-child {
+  margin-left: 6px;
+}
+
+#workspaces button:last-child {
+  margin-right: 6px;
+}
+
+#workspaces button {
+  font-weight: 700;
+  padding: 0 6px;
+  background-color: transparent;
+  color: @subtle;
+  box-shadow: none;
+  transition: 0.2s;
+}
+
+#workspaces button.active {
+  color: @text;
+}
+
+#workspaces button:hover {
+  color: @text;
+}
+
+#workspaces button.urgent {
+  color: @love;
+}
+
+/* -------------
+Right Modules
+--------------*/
+
+#mpris {
+  padding: 0 2px;
+  color: @rose;
+}
+
+#mpris:hover {
+  border-bottom-color: @rose;
+}
+
+#mpris.paused {
+  color: @subtle;
+}
+
+#mpris.paused:hover {
+  border-bottom-color: @subtle;
 }
 
 #network {
-  background-color: @pine;
+  color: @foam;
+  padding-right: 7px;
+}
+
+#network:hover {
+  border-bottom-color: @foam;
 }
 
 #network.disconnected {
-  background-color: @love;
+  color: @love;
+  padding-right: 6px;
 }
 
-#tray {
-    padding: 0;
-    margin: 2px;
+#network.disconnected:hover {
+  border-bottom-color: @love;
+}
+
+#custom-expand-icon {
+  color: @subtle;
 }
 
 #tray > .passive {
@@ -170,49 +212,70 @@ label:focus {
   background-color: @love;
 }
 
-#pulseaudio {
-  background-color: @gold;
-  color: @crust;
+#battery.full {
+  color: @green;
 }
 
-#pulseaudio:hover {
-  background-color: @gold-dawn;
+#battery.full:hover {
+  border-bottom-color: @green;
 }
 
-#pulseaudio.output {
-  padding-right: 0;
-  margin-right: 0;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+#battery.charging,
+#battery.plugged {
+  color: @iris;
 }
 
-#pulseaudio.input {
-  padding-left: 0;
-  margin-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+#battery.charging:hover,
+#battery.plugged:hover {
+  border-bottom-color: @iris;
 }
 
-#custom-audio-separator {
-  font-weight: 700;
-  color: @crust;
-  background-color: @gold;
+@keyframes blink {
+  to {
+    color: transparent;
+  }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+  color: @love;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
 #custom-power {
-  background-color: @love;
-  padding: 0 12px;
+  color: @love;
 }
 
 #custom-power:hover {
-  background-color: @maroon;
+  border-bottom-color: @love;
 }
 
-tooltip {
-  background-color: rgba(25, 23, 36, 0.85);
+#clock {
+  color: @text;
 }
 
-tooltip label {
-  font-family: JetBrainsMono Nerd Font;
-  font-weight: 600;
+#clock:hover {
+  border-bottom-color: @text;
+}
+
+/* 
+Separators
+*/
+
+#custom-separator.div_1 {
+  background-color: @overlay;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  padding: 2px;
+}
+
+#custom-separator.div_2 {
+  background-color: @overlay;
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  padding: 2px;
 }
