@@ -26,20 +26,21 @@ button:hover {
   background: inherit;
 }
 
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
 #backlight,
+#battery,
+#clock,
+#cpu,
+#custom-expand-icon,
+#custom-notify,
+#custom-power,
+#disk,
+#idle_inhibitor,
+#memory,
 #mpris,
 #network,
-#pulseaudio,
-#wireplumber,
 #tray,
-#workspaces,
-#custom-expand-icon,
-#custom-power {
+#wireplumber,
+#workspaces {
   font-weight: 700;
   background-color: @overlay;
   transition: 0.2s;
@@ -106,19 +107,23 @@ Left Modules
   border-bottom-color: @flamingo;
 }
 
-#pulseaudio.output {
+#wireplumber.sink {
   color: @gold;
 }
 
-#pulseaudio.output:hover {
+#wireplumber.sink:hover {
   border-bottom-color: @gold;
 }
 
-#pulseaudio.input {
+#wireplumber.source {
   color: @iris;
 }
 
-#pulseaudio.input:hover {
+#wireplumber.source.muted {
+  padding-right: 6px;
+}
+
+#wireplumber.source:hover {
   border-bottom-color: @iris;
 }
 
@@ -175,6 +180,7 @@ Right Modules
 
 #mpris.paused {
   color: @subtle;
+  font-style: italic;
 }
 
 #mpris.paused:hover {
@@ -184,6 +190,10 @@ Right Modules
 #network {
   color: @foam;
   padding-right: 7px;
+}
+
+#network.ethernet {
+  padding-right: 0;
 }
 
 #network:hover {
@@ -244,6 +254,34 @@ Right Modules
   animation-timing-function: steps(12);
   animation-iteration-count: infinite;
   animation-direction: alternate;
+}
+
+#idle_inhibitor {
+  padding-right: 6px;
+}
+
+#idle_inhibitor.activated {
+  color: @pine;
+}
+
+#idle_inhibitor.activated:hover {
+  border-bottom-color: @pine;
+}
+
+#idle_inhibitor.deactivated {
+  color: @subtle;
+}
+
+#idle_inhibitor.deactivated:hover {
+  border-bottom-color: @subtle;
+}
+
+#custom-notify {
+  color: @gold;
+}
+
+#custom-notify:hover {
+  border-bottom-color: @gold;
 }
 
 #custom-power {
