@@ -1,0 +1,41 @@
+#!/bin/sh
+
+today=$(date +"%Y-%m-%d")
+tomorrow=$(date -d "tomorrow" +"%Y-%m-%d")
+yesterday=$(date -d "yesterday" +"%Y-%m-%d")
+
+title=$(date +"%A, %d %B, %Y")
+
+path="$HOME/Documents/notes/personal/daily"
+file="$path/$today.md"
+
+cd "$path" || exit
+
+new_note() {
+  touch "$file"
+
+  # EOF is delimiter
+  cat <<EOF > "$file"
+---
+id: $today
+aliases:
+  - $title
+tags:
+  - daily-notes
+---
+
+# $title
+
+[[$yesterday]]
+[[$tomorrow]]
+
+EOF
+
+}
+
+if [[ ! -f "$file" ]]; then
+  echo "File does not exit, creating new daily note."
+  new_note 
+fi
+
+nvim "+ normal Gzz2o" "$file" -c "startinsert"
