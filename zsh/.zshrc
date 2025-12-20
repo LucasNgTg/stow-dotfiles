@@ -1,3 +1,9 @@
+# https://gist.github.com/romkatv/8b318a610dc302bdbe1487bb1847ad99/raw
+# Instant zsh
+source ~/instant-zsh.zsh
+instant-zsh-pre ' %F{0}%K{0}%F{5}󰣇  %F{2}%~ %k%F{0}
+  %F{5}󱞪 %F{2}'
+
 # Lines configured by zsh-newuser-install
 HISTFILE=~/.histfile
 HISTSIZE=1000
@@ -8,7 +14,11 @@ bindkey -v
 zstyle :compinstall filename '/home/August/.zshrc'
 
 autoload -Uz compinit
-compinit
+if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
+	compinit;
+else
+	compinit -C;
+fi;
 # End of lines added by compinstall
 
 # Set neovim as default editor
@@ -28,7 +38,8 @@ alias tar-ext='tar -xzvf'
 alias cp-last='history 1 | tail -n 1 | cut -c 8- | zsh | wl-copy'
 
 alias pacmanls='pacman -Q | fzf'
-alias pacman-clo='sudo pacman -Qdtq | sudo pacman -Rns -'
+# Clean ophans
+alias pacman-clo='sudo pacman -Qdtq | sudo pacman -Rnsu -'
 
 alias check-cache='du -sh /var/cache/pacman/pkg .cache/yay'
 alias paccache-clear='$HOME/.local/bin/paccache-clear'
@@ -39,9 +50,11 @@ alias paccache-du='paccache -duvk0'
 
 # Apply clear - installed and uninstalled
 alias paccache-r='paccache -rvk2'
-alias paccache-r='paccache -ruvk0'
+alias paccache-ru='paccache -ruvk0'
 
 alias notes='cd $HOME/Documents/notes;nvim'
+
+alias y='yazi'
 
 ### End of Aliases
 
@@ -87,6 +100,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -A --color $realpath'
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
 
+### Plugin manager
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
     print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
@@ -120,6 +134,14 @@ zinit light zsh-users/zsh-autosuggestions
 # Fzf tab
 zinit light Aloxaf/fzf-tab
 
+TRANSIENT_PROMPT_PROMPT='$(/usr/bin/starship prompt --terminal-width="$COLUMNS" --keymap="${KEYMAP:-}" --status="${STARSHIP_CMD_STATUS:-}" --pipestatus="${STARSHIP_PIPE_STATUS[*]:-}" --cmd-duration="${STARSHIP_DURATION:-}" --jobs="$STARSHIP_JOBS_COUNT")'
+TRANSIENT_PROMPT_RPROMPT='$(/usr/bin/starship prompt --terminal-width="$COLUMNS" --keymap="${KEYMAP:-}" --status="${STARSHIP_CMD_STATUS:-}" --pipestatus="${STARSHIP_PIPE_STATUS[*]:-}" --cmd-duration="${STARSHIP_DURATION:-}" --jobs="$STARSHIP_JOBS_COUNT")'
+TRANSIENT_PROMPT_TRANSIENT_PROMPT='%F{5}❯'
+TRANSIENT_PROMPT_TRANSIENT_RPROMPT=
+
+# Transient prompt
+zinit light olets/zsh-transient-prompt
+
 
 ### End of zsh plugins
 
@@ -135,14 +157,14 @@ export FZF_DEFAULT_OPTS="
 	--color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
 
 # Yazi
-function y() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-    yazi "$@" --cwd-file="$tmp"
-    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-        builtin cd -- "$cwd"
-    fi
-    rm -f -- "$tmp"
-}
+# function y() {
+#     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+#     yazi "$@" --cwd-file="$tmp"
+#     if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+#         builtin cd -- "$cwd"
+#     fi
+#     rm -f -- "$tmp"
+# }
 
 # Starship
 eval "$(starship init zsh)"
@@ -155,3 +177,10 @@ type starship_zle-keymap-select >/dev/null || \
 
 
 ### End of configs
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /home/August/.dart-cli-completion/zsh-config.zsh ]] && . /home/August/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
+instant-zsh-post
