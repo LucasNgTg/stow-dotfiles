@@ -265,8 +265,8 @@ user_pref("browser.uidensity", 1);
 // macos transparent
 user_pref("widget.macos.titlebar-blend-mode.behind-window", true);
 
-user_pref("sidebar.revamp", false);
-user_pref("sidebar.verticalTabs", false);
+// user_pref("sidebar.revamp", false);
+// user_pref("sidebar.verticalTabs", false);
 
 // Userchrome Toggle Extended
 user_pref("uc.tweak.borderless", true);
