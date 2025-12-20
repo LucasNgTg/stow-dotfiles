@@ -17,13 +17,15 @@ $rust\
 $scala\
 $conda\
 $python\
-$time\n  \
-[󱞪](fg:iris) \
+$cmd_duration\n  \
+$character\
 """
 
 palette = "rose-pine"
 
 command_timeout = 10000
+scan_timeout = 10000
+add_newline = true
 
 [palettes.rose-pine]
 overlay = '#26233a'
@@ -35,9 +37,9 @@ foam = '#9ccfd8'
 iris = '#c4a7e7'
 
 [directory]
-format = "[](fg:overlay)[ $path ]($style)[](fg:overlay) "
+format = "[ $path]($style)[](fg:overlay) "
 style = "bg:overlay fg:pine"
-truncation_length = 2
+truncation_length = 3
 truncation_symbol = "…/"
 
 [directory.substitutions]
@@ -46,13 +48,14 @@ Downloads = " "
 Music = " "
 Pictures = " "
 ".config" = " "
+"~" = "󰋜 "
 
 [fill]
 style = "fg:overlay"
 symbol = " "
 
 [git_branch]
-format = "[](fg:overlay)[ $symbol $branch ]($style)[](fg:overlay) "
+format = "[](fg:overlay)[$symbol $branch]($style)[](fg:overlay) "
 style = "bg:overlay fg:foam"
 symbol = ""
 
@@ -71,96 +74,111 @@ ahead = '[⇡\(${count}\)](bg:overlay fg:foam)'
 diverged = '⇕[\[](bg:overlay fg:iris)[⇡\(${ahead_count}\)](bg:overlay fg:foam)[⇣\(${behind_count}\)](bg:overlay fg:rose)[\]](bg:overlay fg:iris)'
 behind = '[⇣\(${count}\)](bg:overlay fg:rose)'
 
-[time]
+# [time]
+# disabled = false
+# format = "[](fg:overlay)[   $time ]($style)[ ](fg:overlay)"
+# style = "bg:overlay fg:rose"
+# time_format = "%H:%M %a %d %b"
+# use_12hr = false
+
+[cmd_duration]
 disabled = false
-format = "[](fg:overlay)[   $time ]($style)[ ](fg:overlay)"
+format = "[](fg:overlay)[  $duration]($style)[ ](fg:overlay)"
 style = "bg:overlay fg:rose"
-time_format = "%H:%M %a %d %b"
-use_12hr = false
+min_time = 500
 
 [username]
 disabled = false
-format = "[ ](fg:overlay)[ 󰣇 $user ]($style)[](fg:overlay) "
+format = "[ ](fg:overlay)[󰣇 ]($style)"
 show_always = true
-style_root = "bg:overlay fg:iris"
+style_root = "bg:overlay fg:love"
 style_user = "bg:overlay fg:iris"
+
+[character]
+format = '$symbol '
+success_symbol = '[󱞪](fg:iris)'
+error_symbol = '[󱞪](fg:love)'
+vimcmd_symbol = '[](fg:iris)'
+vimcmd_replace_one_symbol = '[](fg:foam)'
+vimcmd_replace_symbol = '[](fg:gold)'
+vimcmd_visual_symbol = '[](fg:rose)'
 
 # Languages
 
 [c]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [elixir]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [elm]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [golang]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [haskell]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [java]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [julia]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [nodejs]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = "󰎙 "
 
 [nim]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = "󰆥 "
 
 [rust]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = ""
 
 [scala]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = " "
 
 [python]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 disabled = false
 symbol = ' '
 
 [conda]
-style = "bg:overlay fg:pine"
+style = "bg:overlay fg:foam"
 format = "[](fg:overlay)[$symbol$environment]($style)[](fg:overlay) "
 disabled = false
 symbol = '🅒 '
