@@ -136,7 +136,7 @@ zinit light Aloxaf/fzf-tab
 
 TRANSIENT_PROMPT_PROMPT='$(/usr/bin/starship prompt --terminal-width="$COLUMNS" --keymap="${KEYMAP:-}" --status="${STARSHIP_CMD_STATUS:-}" --pipestatus="${STARSHIP_PIPE_STATUS[*]:-}" --cmd-duration="${STARSHIP_DURATION:-}" --jobs="$STARSHIP_JOBS_COUNT")'
 TRANSIENT_PROMPT_RPROMPT='$(/usr/bin/starship prompt --terminal-width="$COLUMNS" --keymap="${KEYMAP:-}" --status="${STARSHIP_CMD_STATUS:-}" --pipestatus="${STARSHIP_PIPE_STATUS[*]:-}" --cmd-duration="${STARSHIP_DURATION:-}" --jobs="$STARSHIP_JOBS_COUNT")'
-TRANSIENT_PROMPT_TRANSIENT_PROMPT='%F{5}❯'
+TRANSIENT_PROMPT_TRANSIENT_PROMPT='%F{5}❯ '
 TRANSIENT_PROMPT_TRANSIENT_RPROMPT=
 
 # Transient prompt
