@@ -1,16 +1,16 @@
-require("full-border"):setup {
-	-- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
-	type = ui.Border.ROUNDED,
-}
+require("full-border"):setup({
+  -- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
+  type = ui.Border.ROUNDED,
+})
 
 -- Show symlink in status bar
 Status:children_add(function(self)
-	local h = self._current.hovered
-	if h and h.link_to then
-		return " -> " .. tostring(h.link_to)
-	else
-		return ""
-	end
+  local h = self._current.hovered
+  if h and h.link_to then
+    return " -> " .. tostring(h.link_to)
+  else
+    return ""
+  end
 end, 3300, Status.LEFT)
 
 -- gvfs
@@ -48,3 +48,12 @@ require("gvfs"):setup({
   -- You can't choose this path, it will be created automatically, Only changed if you know where gvfs mountpoint is.
   -- root_mountpoint = (os.getenv("XDG_RUNTIME_DIR") or ("/run/user/" .. ya.uid())) .. "/gvfs"
 })
+
+-- https://github.com/dedukun/relative-motions.yazi
+require("relative-motions"):setup({ show_numbers = "relative", show_motion = true, enter_mode = "first" })
+
+require("fuse-archive-nav"):setup()
+
+require("git"):setup()
+
+require("githead"):setup()
