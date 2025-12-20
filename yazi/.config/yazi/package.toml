@@ -33,6 +33,11 @@ use = "AminurAlam/yazi-plugins:preview-git"
 rev = "84884ff"
 hash = "c3a5cdaa0267eeed6f2612cfde7f9ad8"
 
+[[plugin.deps]]
+use = "LucasNgTg/fuse-archive-nav"
+rev = "41cb723"
+hash = "33de068f8da349a66386c3754ad501c4"
+
 [[flavor.deps]]
 use = "Mintass/rose-pine"
 rev = "8343340"

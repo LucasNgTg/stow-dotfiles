@@ -21,12 +21,15 @@ local get_state = ya.sync(function(state, archive, key)
 	end
 end)
 
+-- Get currently mounted archives
 local get_active_mounts = ya.sync(function(state)
 	if state["mounts"] then
 		return state["mounts"]
 	end
 end)
 
+-- Get "mounts" entry from "state"
+-- "mounts" stores all mounted archives
 local get_mount = ya.sync(function(state)
 	local cwd = tostring(cx.active.current.cwd)
 	return state.mounts and state.mounts[cwd]
@@ -160,8 +163,10 @@ local function create_mount_path(file)
 	return tmp_path
 end
 
+-- Get log file location or create it if it doesn't exist
 local function mount_log(opts)
 	local log_dir
+  local log_name = "/mount_log.txt"
 	if opts and opts.mount_log then
 		log_dir = opts.mount_log
 	else
@@ -175,9 +180,21 @@ local function mount_log(opts)
 			end
 		end
 	end
-	return log_dir .. "/yazi/mount_log.txt"
+  log_dir = log_dir .. "/yazi"
+
+	local log_open = io.open(log_dir, "r")
+
+	if log_open ~= nil then
+		io.close(log_open)
+	else
+    os.execute("mkdir -p " .. log_dir)
+    os.execute("touch " .. log_open .. log_name)
+	end
+
+	return log_dir .. log_name
 end
 
+-- Write "mounts" entries to file
 local function write_to_log()
 	local active_mounts = get_active_mounts()
 	local logs = get_state("global", "mount_log")
@@ -186,7 +203,7 @@ local function write_to_log()
 	if log_file then
 		for mount_name, mount_values in pairs(active_mounts) do
 			if mount_name then
-				log_file:write(string.format("%s:cwd=%s,tmp=%s;\n", mount_name, mount_values.cwd, mount_values.tmp))
+				log_file:write(string.format("%s:cwd=%s;tmp=%s;\n", mount_name, mount_values.cwd, mount_values.tmp))
 			end
 		end
 		log_file:close()
@@ -204,26 +221,18 @@ local function setup(_, opts)
 		set_state("global", "smart_enter", false)
 	end
 
+  -- Read log and insert restore previous fuser-archive session
 	local log_file = mount_log(opts)
 	set_state("global", "mount_log", log_file)
-
-	local log_path = io.open(log_file, "r")
-
-	if log_path ~= nil then
-		io.close(log_path)
-	else
-    os.execute("mkdir -p " .. log_file:match("(.*)[/\\\\]"))
-    os.execute("touch " .. log_file)
-	end
 
 	io.input(log_file)
 	for line in io.lines() do
 		if line == "" then
 			break
 		end
-		local mount = line:match("(.*):")
-		local mount_cwd = line:match("cwd=(.*),")
-		local mount_tmp = line:match("tmp=(.*);")
+		local mount = line:match("(.-):")
+		local mount_cwd = line:match("cwd=(.-);")
+		local mount_tmp = line:match("tmp=(.-);")
 		set_state("mounts", mount, {
 			cwd = mount_cwd,
 			tmp = mount_tmp,
