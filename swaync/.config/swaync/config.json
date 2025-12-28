@@ -19,7 +19,7 @@
   "timeout-low": 5,
   "timeout-critical": 0,
   "fit-to-screen": true,
-  "control-center-width": 500,
+  "control-center-width": 400,
   "control-center-height": 600,
   "notification-window-width": 400,
   "keyboard-shortcuts": true,
@@ -45,18 +45,36 @@
       "min": 10
     },
     "buttons-grid": {
+      "buttons-per-row": 6,
       "actions": [
         {
-          "label": "󰐥",
-          "command": "systemctl poweroff"
+          "label": "󰄀",
+          "command": "swaync-client --close-panel;flameshot gui"
         },
         {
-          "label": "󰜉",
-          "command": "systemctl reboot"
+          "label": "󰈋",
+          "command": "swaync-client --close-panel;sleep 0.2;hyprpicker -a -f hex -l"
         },
         {
-          "label": "",
-          "command": "systemctl suspend"
+          "label": "󱛄",
+          "command": "swaync-client --close-panel;nmcli device wifi rescan"
+        },
+        {
+          "label": "󰖩",
+          "type": "toggle",
+          "active": true,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+          "update-command": "sh -c '[[ $(bluetoothctl show | grep -E \"Powered:[[:space:]]yes\") ]] && echo true || echo false'"
+        },
+        {
+          "label": "󱓇",
+          "command": "swaync-client --close-panel;hyprctl kill"
         }
       ]
     }
