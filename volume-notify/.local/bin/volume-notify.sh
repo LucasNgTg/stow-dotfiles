@@ -8,7 +8,7 @@ check_vol(){
 
 # function to send a notification with the current volume and a progress bar
 notify_vol(){
-  notify-send "Volume: ${int_vol}%" -i "${img_path}/${img_io}-${img_vol}.svg" -h int:value:${int_vol} -t 1000 -r 1
+  notify-send "Volume: ${int_vol}%" -i "audio-${img_io}-${img_vol}" -h int:value:${int_vol} -t 1000 -r 1 -a "volume"
 }
 
 # function to select which image to use
@@ -22,19 +22,17 @@ choose_img(){
   fi
 }
 
-img_path=~/.icons/volume
-
 # check if the script is called with the right number of arguments
 if [ $# == 2 ]; then
   # check which device to change the volume
   case $1 in
     "sink")
       vol_io="@DEFAULT_AUDIO_SINK@"
-      img_io="sink"
+      img_io="volume"
       ;;
     "source")
       vol_io="@DEFAULT_AUDIO_SOURCE@"
-      img_io="source"
+      img_io="input-microphone"
       ;;
   esac
 
@@ -50,7 +48,7 @@ if [ $# == 2 ]; then
       $(wpctl set-mute ${vol_io} toggle)
       check_vol
       if grep -q "MUTED" <<< "$vol"; then
-        $(notify-send " MUTED" -i "${img_path}/${img_io}-muted.svg" -t 1000 -r 1)
+        $(notify-send " MUTED" -i "audio-${img_io}-muted" -t 1000 -r 1 -a "volume")
       else
         choose_img
         notify_vol
