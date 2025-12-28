@@ -1,7 +1,8 @@
 # https://gist.github.com/romkatv/8b318a610dc302bdbe1487bb1847ad99/raw
 # Instant zsh
 source ~/instant-zsh.zsh
-instant-zsh-pre ' %F{0}%K{0}%F{5}󰣇  %F{2}%~ %k%F{0}
+instant-zsh-pre '
+ %F{0}%K{0}%F{5}󰣇  %F{2}%(4~|…/%3~|%~)%k%F{0}
   %F{5}󱞪 %F{2}'
 
 # Lines configured by zsh-newuser-install
