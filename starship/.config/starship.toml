@@ -48,7 +48,6 @@ Downloads = " "
 Music = " "
 Pictures = " "
 ".config" = " "
-"~" = "󰋜 "
 
 [fill]
 style = "fg:overlay"
