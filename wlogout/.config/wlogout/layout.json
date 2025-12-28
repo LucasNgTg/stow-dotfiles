@@ -1,36 +1,42 @@
 {
     "label" : "lock",
-    "action" : "hyprlock",
+    "action" : "hyprlock --grace 3",
     "text" : "Lock <b>[L]</b>",
-    "keybind" : "l"
+    "keybind" : "l",
+    "icon": "~/.config/wlogout/icons/lock.svg"
 }
 {
     "label" : "hibernate",
     "action" : "systemctl hibernate",
     "text" : "Hibernate <b>[H]</b>",
-    "keybind" : "h"
+    "keybind" : "h",
+    "icon": "~/.config/wlogout/icons/hibernate.svg"
 }
 {
     "label" : "logout",
     "action" : "sleep 1; hyprctl dispatch exit",
     "text" : "Logout <b>[E]</b>",
-    "keybind" : "e"
+    "keybind" : "e",
+    "icon": "~/.config/wlogout/icons/logout.svg"
 }
 {
     "label" : "shutdown",
     "action" : "systemctl poweroff",
     "text" : "Shutdown <b>[S]</b>",
-    "keybind" : "s"
+    "keybind" : "s",
+    "icon": "~/.config/wlogout/icons/shutdown.svg"
 }
 {
     "label" : "suspend",
     "action" : "systemctl suspend",
     "text" : "Suspend <b>[U]</b>",
-    "keybind" : "u"
+    "keybind" : "u",
+    "icon": "~/.config/wlogout/icons/suspend.svg"
 }
 {
     "label" : "reboot",
     "action" : "systemctl reboot",
     "text" : "Reboot <b>[R]</b>",
-    "keybind" : "r"
+    "keybind" : "r",
+    "icon": "~/.config/wlogout/icons/reboot.svg"
 }
