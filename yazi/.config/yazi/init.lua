@@ -52,7 +52,7 @@ require("gvfs"):setup({
 -- https://github.com/dedukun/relative-motions.yazi
 require("relative-motions"):setup({ show_numbers = "relative", show_motion = true, enter_mode = "first" })
 
-require("fuse-archive-nav"):setup({ smart_enter = true })
+require("fuse-archive-nav"):setup({})
 
 require("git"):setup()
 
