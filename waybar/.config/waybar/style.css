@@ -1,7 +1,7 @@
 @import "./palette.css";
 
 * {
-  font-family: JetBrainsMono Nerd Font;
+  all: unset;
   font-weight: 400;
   font-size: 13px;
 }
@@ -30,7 +30,7 @@ button:hover {
 #battery,
 #clock,
 #cpu,
-#custom-expand-icon,
+#custom-cava,
 #custom-notify,
 #custom-power,
 #disk,
@@ -38,9 +38,9 @@ button:hover {
 #memory,
 #mpris,
 #network,
-#tray,
 #wireplumber,
 #workspaces {
+  font-family: JetBrainsMono Nerd Font Propo;
   font-weight: 700;
   background-color: @overlay;
   transition: 0.2s;
@@ -60,11 +60,38 @@ label:focus {
 
 tooltip {
   background-color: rgba(25, 23, 36, 0.85);
+  border: 1px solid @highlightHigh;
+  border-radius: 4px;
 }
 
 tooltip label {
   font-family: JetBrainsMono Nerd Font;
   font-weight: 600;
+}
+
+menu {
+  background-color: rgba(38, 35, 58, 0.85);
+  border: 1px solid @highlightHigh;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+menuitem {
+  font-family: JetBrainsMono Nerd Font;
+  font-weight: 700;
+  font-size: 10px;
+  color: @text;
+  padding: 4px;
+  margin: 1px;
+  border-radius: 2px;
+}
+
+menuitem:disabled {
+  color: @muted;
+}
+
+menuitem:hover {
+  background-color: rgba(49, 116, 143, 0.7);
 }
 
 /* -------------
@@ -119,12 +146,12 @@ Left Modules
   color: @iris;
 }
 
-#wireplumber.source.muted {
-  padding-right: 6px;
-}
-
 #wireplumber.source:hover {
   border-bottom-color: @iris;
+}
+
+#custom-cava {
+  color: @pine;
 }
 
 /* -------------
@@ -132,19 +159,20 @@ Center Modules
 --------------*/
 
 #workspaces {
-  border-radius: 8px;
+  border-radius: 6px;
   border: none;
 }
 
 #workspaces button:first-child {
-  margin-left: 6px;
+  margin-left: 4px;
 }
 
 #workspaces button:last-child {
-  margin-right: 6px;
+  margin-right: 4px;
 }
 
 #workspaces button {
+  font-family: JetBrainsMono Nerd Font;
   font-weight: 700;
   padding: 0 6px;
   background-color: transparent;
@@ -189,11 +217,6 @@ Right Modules
 
 #network {
   color: @foam;
-  padding-right: 7px;
-}
-
-#network.ethernet {
-  padding-right: 0;
 }
 
 #network:hover {
@@ -202,7 +225,6 @@ Right Modules
 
 #network.disconnected {
   color: @love;
-  padding-right: 6px;
 }
 
 #network.disconnected:hover {
@@ -211,6 +233,16 @@ Right Modules
 
 #custom-expand-icon {
   color: @subtle;
+  padding: 0 3px;
+}
+
+#tray-expander {
+  background-color: @overlay;
+  padding-left: 3px;
+}
+
+#tray {
+  padding: 0 3px;
 }
 
 #tray > .passive {
@@ -254,10 +286,6 @@ Right Modules
   animation-timing-function: steps(12);
   animation-iteration-count: infinite;
   animation-direction: alternate;
-}
-
-#idle_inhibitor {
-  padding-right: 6px;
 }
 
 #idle_inhibitor.activated {
@@ -304,16 +332,20 @@ Right Modules
 Separators
 */
 
+#custom-separator {
+  padding: 0 1px;
+}
+
 #custom-separator.div_1 {
   background-color: @overlay;
   border-top-left-radius: 9999px;
   border-bottom-left-radius: 9999px;
-  padding: 2px;
+  padding: 0 5px;
 }
 
 #custom-separator.div_2 {
   background-color: @overlay;
   border-top-right-radius: 9999px;
   border-bottom-right-radius: 9999px;
-  padding: 2px;
+  padding: 0 5px;
 }

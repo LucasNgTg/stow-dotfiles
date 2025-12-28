@@ -1,7 +1,7 @@
 // -*- mode: jsonc -*-
 {
   "layer": "bottom", // Waybar at top layer
-  "margin-top": 5,
+  "margin-top": 4,
   "position": "top", // Waybar position (top|bottom|left|right)
   "height": 26, // Waybar height (to be removed for auto height)
   // "width": 1280, // Waybar width
@@ -19,6 +19,8 @@
     "backlight",
     "wireplumber#sink",
     "wireplumber#source",
+    "custom/cava",
+    "group/tray-expander",
     "custom/separator#div_2"
   ],
   "modules-center": [
@@ -26,7 +28,6 @@
   ],
   "modules-right": [
     "custom/separator#div_1",
-    "group/tray-expander",
     "mpris",
     "network",
     "battery",
@@ -85,7 +86,7 @@
   },
   "memory": {
     "format": " {}%",
-    "tooltip-format": "RAM: {used:0.1f}/{total:0.1f}Gib used ({percentage}%)\nSWAP: {swapUsed:0.1f}/{swapTotal:0.1f}Gib used ({swapPercentage}%)",
+    "tooltip-format": "RAM: {used:0.1f}/{total:0.1f}Gib ({percentage}%)\nSWAP: {swapUsed:0.1f}/{swapTotal:0.1f}Gib ({swapPercentage}%)",
     "on-click": "hyprctl dispatch workspace emptym && ghostty --wait-after-command -e fastfetch"
   },
   "backlight": {
@@ -147,16 +148,17 @@
     "orientation": "inherit",
     "drawer": {
       "transition-duration": 600,
+      "transition-left-to-right": false,
       "children-class": "tray-group-item"
     },
     "modules": ["custom/expand-icon", "tray"]
   },
   "custom/expand-icon": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "tray": {
-    "icon-size": 15,
+    "icon-size": 13,
     "spacing": 10,
     "reverse-direction": true,
   },
@@ -205,6 +207,11 @@
     },
     "dynamic-order": ["title", "artist"],
     "ignored-players": ["firefox"]
+  },
+  "custom/cava": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "$HOME/.config/waybar/scripts/cava.sh"
   },
   "custom/separator": {
       "format": " ",
