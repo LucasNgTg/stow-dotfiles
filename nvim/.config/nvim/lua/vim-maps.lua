@@ -159,5 +159,9 @@ vim.keymap.set("n", "<leader>md", function()
 	vim.cmd("delmarks!")
 	vim.notify("Local marks deleted")
 end, { silent = true })
-vim.keymap.set("n", "'", "`", {})
-vim.keymap.set("n", "<leader>'", "'", {})
+-- vim.keymap.set("n", "'", "`", {})
+-- vim.keymap.set("n", "<leader>'", "'", {})
+
+-- Copy/Cut
+vim.keymap.set("v", "<C-S-c>", "\"+y", {})
+vim.keymap.set("v", "<C-S-x>", "\"+d", {})

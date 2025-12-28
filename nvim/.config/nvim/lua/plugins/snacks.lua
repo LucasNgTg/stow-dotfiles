@@ -130,6 +130,7 @@ return {
 		vim.keymap.set("n", "<C-/>", Snacks.terminal.toggle, {})
 
 		vim.keymap.set("n", "<leader>bd", Snacks.bufdelete.delete, {})
+		vim.keymap.set("n", "<leader>ba", Snacks.bufdelete.all, {})
 
 		vim.keymap.set("n", "<leader>ee", Snacks.picker.files, {})
 		vim.keymap.set("n", "<leader>eb", Snacks.picker.buffers, {})
@@ -147,5 +148,7 @@ return {
 			Snacks.picker.qflist()
 		end, {})
 		vim.keymap.set("n", "<leader>vh", Snacks.picker.help, {})
+		vim.keymap.set("n", "<leader>vk", Snacks.picker.keymaps, {})
+		vim.keymap.set("n", "<leader>vn", Snacks.picker.notifications, {})
 	end,
 }

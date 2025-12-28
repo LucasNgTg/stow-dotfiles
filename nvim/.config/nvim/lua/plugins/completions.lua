@@ -93,20 +93,29 @@ return {
           end,
         },
         formatting = {
-          format = lspkind.cmp_format({
-            mode = "symbol_text",
-            maxwidth = {
-              menu = 50,
-              abbr = 50,
-            },
-            ellipsis_char = "...",
-            show_labelDetails = true,
+          format = function(entry, item)
+            local color_item = require("nvim-highlight-colors").format(entry, { kind = item.kind })
+            item = require("lspkind").cmp_format({
+              -- any lspkind format settings here
+              mode = "symbol_text",
+              maxwidth = {
+                menu = 50,
+                abbr = 50,
+              },
+              ellipsis_char = "...",
+              show_labelDetails = true,
 
-            before = function(entry, vim_item)
-              vim_item.dup = 0
-              return vim_item
-            end,
-          }),
+              before = function(entry, vim_item)
+                vim_item.dup = 0
+                return vim_item
+              end,
+            })(entry, item)
+            if color_item.abbr_hl_group then
+              item.kind_hl_group = color_item.abbr_hl_group
+              item.kind = color_item.abbr
+            end
+            return item
+          end,
         },
         window = {
           completion = cmp.config.window.bordered(),

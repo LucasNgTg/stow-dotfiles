@@ -13,6 +13,14 @@ return {
 				ensure_installed = {
 					"lua_ls",
 					"ts_ls",
+					"bashls",
+					"pyright",
+					"cssls",
+					"html",
+					"eslint",
+					"emmet_language_server",
+					"texlab",
+					"jsonls",
 				},
 			})
 		end,
@@ -33,6 +41,7 @@ return {
 				"eslint",
 				"emmet_language_server",
 				"texlab",
+				"jsonls",
 			})
 			vim.lsp.config("emmet_language_server", {
 				filetypes = {
@@ -61,6 +70,13 @@ return {
 					"bib",
 					-- "markdown",
 				},
+			})
+
+			vim.lsp.config("jsonls", {
+				on_attach = function(client)
+					client.server_capabilities.documentFormattingProvider = false
+					client.server_capabilities.documentRangeFormattingProvider = false
+				end,
 			})
 
 			vim.diagnostic.config({ virtual_text = true })

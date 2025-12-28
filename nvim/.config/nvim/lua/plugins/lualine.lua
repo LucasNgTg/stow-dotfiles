@@ -8,7 +8,7 @@ return {
 			local obsidian = require("obsidian")
 
 			local current_buf_name = vim.api.nvim_buf_get_name(0)
-			local workspace = obsidian.get_client().current_workspace.name
+			local workspace = tostring(obsidian.get_client().current_workspace.name)
 
 			if current_buf_name:find(default_ws) then
 				return workspace:gsub("^%l", workspace.upper)
