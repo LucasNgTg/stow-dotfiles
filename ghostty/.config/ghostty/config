@@ -1,8 +1,9 @@
-theme = rose-pine
+theme = Rose Pine
 window-theme = ghostty
 window-titlebar-background = #1f1d2e
 window-titlebar-foreground = #ebbcba
-window-title-font-family = "JetBrains Mono"
+window-title-font-family = "JetBrainsMonoNL Nerd Font"
+font-family="JetBrainsMono NFP Medium"
 font-size=13
 gtk-titlebar=false
 
@@ -24,6 +25,4 @@ keybind = ctrl+comma=unbind
 shell-integration = zsh
 command = /usr/bin/zsh
 
-palette = 6=#ea9d34
-palette = 4=#31748f
 cursor-color = #524f67
