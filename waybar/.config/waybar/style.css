@@ -254,6 +254,14 @@ Right Modules
   background-color: @love;
 }
 
+#battery {
+  color: @rose;
+}
+
+#battery:hover {
+  border-bottom-color: @rose;
+}
+
 #battery.full {
   color: @green;
 }

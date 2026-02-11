@@ -55,8 +55,8 @@
   },
   "clock": {
     "tooltip-format": "<tt>{calendar}</tt>",
-    "format": " {:%H:%M}",
-    "format-alt": " {:%a - %d/%m/%Y}",
+    "format": "{:%H:%M}",
+    "format-alt": "{:%a %d/%m/%Y}",
     "calendar": {
       "format": {
         "months": "<span color='#9ccfd8' font-family='JetBrainsMono Nerd Font'><b>{}</b></span>",
@@ -119,9 +119,9 @@
   "format-ethernet": "󰈁",
   "format-linked": "",
   "format-disconnected": "",
-  "format-alt": "{ifname}: {ipaddr}/{cidr}",
-  "tooltip-format": "󰈁 {ifname} via {gwaddr}",
-  "tooltip-format-ethernet": "{ipaddr}/{cidr}",
+  "format-alt": "{ifname}: {gwaddr}",
+  "tooltip-format": "{ifname}: {gwaddr}",
+  "tooltip-format-ethernet": "{ifname}: {gwaddr}",
   "tooltip-format-wifi": "{essid} ({signalStrength}%)",
   "tooltip-format-disconnected": "Disconnected",
   "tooltip-format-linked": "{ifname} (No IP)",
