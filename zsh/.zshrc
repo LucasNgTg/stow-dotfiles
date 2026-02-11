@@ -2,8 +2,8 @@
 # Instant zsh
 source ~/instant-zsh.zsh
 instant-zsh-pre '
- %F{0}%K{0}%F{5}󰣇  %F{2}%(4~|…/%3~|%~)%k%F{0}
-  %F{5}󱞪 %F{2}'
+ %F{0}%K{0}%F{5}󰣇  %F{6}%(4~|…/%3~|%~)%k%F{0}
+  %F{5}󱞪 %F{6}'
 
 # Lines configured by zsh-newuser-install
 HISTFILE=~/.histfile
