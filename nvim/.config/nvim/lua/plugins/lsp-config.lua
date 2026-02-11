@@ -27,6 +27,12 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
+    cond = function()
+      if vim.fn.getfsize(vim.fn.expand('%')) > 1024 * 512 then
+        return false
+      end
+      return true
+    end,
 		config = function()
 			-- local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			-- local lspconfig = require("lspconfig")

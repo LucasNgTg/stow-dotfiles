@@ -49,7 +49,7 @@ vim.keymap.set("i", "<Tab>", function()
 		if prev_indent > 0 then
 			return string.rep(" ", prev_indent)
 		end
-    return "<Tab>"
+		return "<Tab>"
 	end
 
 	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
@@ -163,5 +163,5 @@ end, { silent = true })
 -- vim.keymap.set("n", "<leader>'", "'", {})
 
 -- Copy/Cut
-vim.keymap.set("v", "<C-S-c>", "\"+y", {})
-vim.keymap.set("v", "<C-S-x>", "\"+d", {})
+vim.keymap.set("v", "<C-S-c>", '"+y', {})
+vim.keymap.set("v", "<C-S-x>", '"+d', {})

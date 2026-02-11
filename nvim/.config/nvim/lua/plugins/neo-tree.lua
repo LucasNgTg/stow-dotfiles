@@ -18,6 +18,7 @@ return {
 		require("neo-tree").setup({
 
 			filesystem = {
+        hijack_netrw_behavior = "disabled",
 				filtered_items = {
 					visible = true,
 					hide_dotfiles = false,
@@ -125,6 +126,8 @@ return {
 						end,
 						desc = "Copy path and paste in buffer",
 					},
+          ["l"] = { "set_root" },
+          ["h"] = { "navigate_up" }
 				},
 			},
 		})

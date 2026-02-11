@@ -5,7 +5,7 @@ local MATH_NODES = {
 	displayed_equation = true,
 	inline_formula = true,
 	math_environment = true,
-	ERROR = true,
+	-- ERROR = true,
 }
 
 local TEXT_NODES = {

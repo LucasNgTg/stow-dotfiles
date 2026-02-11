@@ -39,6 +39,17 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	end,
 })
 
+-- Go to the line on which the cursor was when the file was last closed
+--[[ vim.api.nvim_create_autocmd("BufReadPost", {
+  pattern = "*",
+  callback = function ()
+    local last_line = vim.fn.line("'\"")
+    if last_line > 1 and last_line <= vim.fn.line("$") then
+      vim.fn.execute("normal! g`\"")
+    end
+  end
+}) ]]
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 

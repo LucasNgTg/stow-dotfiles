@@ -12,7 +12,7 @@ return {
 				null_ls.builtins.formatting.isort,
 				null_ls.builtins.formatting.prettier.with({
 					disabled_filetypes = { "html" },
-					extra_args = { "--print-width", "100", "--object-wrap", "collapse" },
+					extra_args = { "--print-width", "90" },
 				}),
 				null_ls.builtins.formatting.stylua,
 				-- require("none-ls.diagnostics.eslint_d"),
