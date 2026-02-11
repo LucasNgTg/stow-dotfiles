@@ -57,7 +57,7 @@
         },
         {
           "label": "󱛄",
-          "command": "swaync-client --close-panel;nmcli device wifi rescan"
+          "command": "nmcli device wifi rescan;~/.config/swaync/wifi-rescan-notification.sh"
         },
         {
           "label": "󰖩",
