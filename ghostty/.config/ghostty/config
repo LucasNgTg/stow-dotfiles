@@ -3,7 +3,7 @@ window-theme = ghostty
 window-titlebar-background = #1f1d2e
 window-titlebar-foreground = #ebbcba
 window-title-font-family = "JetBrainsMonoNL Nerd Font"
-font-family="JetBrainsMono NFP Medium"
+font-family="JetBrainsMono NFP"
 font-size=13
 gtk-titlebar=false
 
@@ -26,3 +26,20 @@ shell-integration = zsh
 command = /usr/bin/zsh
 
 cursor-color = #524f67
+
+palette = 0=#26233a
+palette = 1=#eb6f92
+palette = 2=#a6e3a1
+palette = 3=#f6c177
+palette = 4=#9ccfd8
+palette = 5=#c4a7e7
+palette = 6=#31748f
+palette = 7=#e0def4
+palette = 8=#6e6a86
+palette = 9=#eb6f92
+palette = 10=#a6e3a1
+palette = 11=#f6c177
+palette = 12=#9ccfd8
+palette = 13=#c4a7e7
+palette = 14=#31748f
+palette = 15=#e0def4
