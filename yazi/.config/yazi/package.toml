@@ -38,6 +38,21 @@ use = "LucasNgTg/fuse-archive-nav"
 rev = "41cb723"
 hash = "33de068f8da349a66386c3754ad501c4"
 
+[[plugin.deps]]
+use = "ciarandg/cd-git-root"
+rev = "a0e0f4b"
+hash = "b84a85f3b513bd9c0a0ab93cc7c8e4c3"
+
+[[plugin.deps]]
+use = "dedukun/bookmarks"
+rev = "9ef1254"
+hash = "92fbb5483657fa7976cdf4e0104e18e0"
+
+[[plugin.deps]]
+use = "KKV9/compress"
+rev = "cb6e8ec"
+hash = "424ada4807b20ccd4fc85d1d7c26d1e4"
+
 [[flavor.deps]]
 use = "Mintass/rose-pine"
 rev = "8343340"

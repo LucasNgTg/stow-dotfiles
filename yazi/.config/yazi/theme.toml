@@ -454,6 +454,7 @@ exts = [
 	{ name = "mp3", text = "", fg = "#31748f" },
 	{ name = "mp4", text = "", fg = "#f6c177" },
 	{ name = "mpp", text = "", fg = "#31748f" },
+  { name = "mscz", text = "󰫔", fg = "#31748f" },
 	{ name = "msf", text = "", fg = "#31748f" },
 	{ name = "mts", text = "", fg = "#31748f" },
 	{ name = "mustache", text = "", fg = "#f6c177" },

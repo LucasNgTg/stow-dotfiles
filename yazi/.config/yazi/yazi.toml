@@ -17,7 +17,7 @@ mouse_events   = [ "click", "scroll" ]
 title_format   = "Yazi: {cwd}"
 
 [preview]
-wrap            = "no"
+wrap            = "yes"
 tab_size        = 2
 max_width       = 600
 max_height      = 900
@@ -63,7 +63,7 @@ gimp = [
 ]
 
 pdf = [
-  { run = 'mupdf "$@"',      orphan = true,      desc = "MuPDF",      for = "linux" },
+  { run = 'okular "$@"',      orphan = true,      desc = "Okular",      for = "linux" },
 ]
 
 blockbench = [

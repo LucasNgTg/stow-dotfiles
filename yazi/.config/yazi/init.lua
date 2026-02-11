@@ -50,10 +50,40 @@ require("gvfs"):setup({
 })
 
 -- https://github.com/dedukun/relative-motions.yazi
-require("relative-motions"):setup({ show_numbers = "relative", show_motion = true, enter_mode = "first" })
+require("relative-motions"):setup({
+	show_numbers = "relative",
+	show_motion = true,
+	enter_mode = "first",
+})
 
 require("fuse-archive-nav"):setup({})
 
 require("git"):setup()
 
 require("githead"):setup()
+
+require("simple-compress"):setup({
+	exclude = {
+		"*.git*",
+		"*/node_modules/*",
+		".exclude.lst",
+	},
+})
+
+require("bookmarks"):setup({
+	last_directory = { enable = true, persist = true, mode = "dir" },
+	persist = "vim",
+	desc_format = "full",
+	file_pick_mode = "hover",
+	custom_desc_input = false,
+	show_keys = true,
+	notify = {
+		enable = true,
+		timeout = 1,
+		message = {
+			new = "New bookmark '<key>' -> '<folder>'",
+			delete = "Deleted bookmark in '<key>'",
+			delete_all = "Deleted all bookmarks",
+		},
+	},
+})
