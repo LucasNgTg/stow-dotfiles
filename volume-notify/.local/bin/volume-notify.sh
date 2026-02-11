@@ -23,7 +23,7 @@ choose_img(){
 }
 
 # check if the script is called with the right number of arguments
-if [ $# == 2 ]; then
+if [[ $# == @(3|2) ]]; then
   # check which device to change the volume
   case $1 in
     "sink")
@@ -58,7 +58,7 @@ if [ $# == 2 ]; then
 fi
 
 $(wpctl set-mute ${vol_io} 0)
-$(wpctl set-volume ${vol_io} 2%${sign} --limit 1)
+$(wpctl set-volume ${vol_io} $3%${sign} --limit 1)
 
 check_vol
 choose_img
