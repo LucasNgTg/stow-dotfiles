@@ -165,3 +165,15 @@ end, { silent = true })
 -- Copy/Cut
 vim.keymap.set("v", "<C-S-c>", '"+y', {})
 vim.keymap.set("v", "<C-S-x>", '"+d', {})
+
+vim.keymap.set("n", "<leader>cb", function ()
+  if vim.o.scrollbind then
+    vim.cmd("set noscrollbind")
+    vim.cmd("set nocursorbind")
+    vim.cmd("set nocursorline")
+  else
+    vim.cmd("set scrollbind")
+    vim.cmd("set cursorbind")
+    vim.cmd("set cursorline")
+  end
+end)

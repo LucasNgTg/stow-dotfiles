@@ -74,7 +74,7 @@ ya pkg add LucasNgTg/fuse-archive-nav
 Modify your `~/.config/yazi/init.lua` to include:
 
 ```lua
-require("fuse-archive"):setup()
+require("fuse-archive-nav"):setup()
 ```
 
 ### Options

@@ -1,42 +1,51 @@
 {
-    "label" : "lock",
-    "action" : "hyprlock --grace 3",
-    "text" : "Lock <b>[L]</b>",
-    "keybind" : "l",
-    "icon": "~/.config/wlogout/icons/lock.svg"
-}
-{
-    "label" : "hibernate",
-    "action" : "systemctl hibernate",
-    "text" : "Hibernate <b>[H]</b>",
-    "keybind" : "h",
-    "icon": "~/.config/wlogout/icons/hibernate.svg"
-}
-{
-    "label" : "logout",
-    "action" : "sleep 1; hyprctl dispatch exit",
-    "text" : "Logout <b>[E]</b>",
-    "keybind" : "e",
-    "icon": "~/.config/wlogout/icons/logout.svg"
-}
-{
-    "label" : "shutdown",
-    "action" : "systemctl poweroff",
-    "text" : "Shutdown <b>[S]</b>",
-    "keybind" : "s",
-    "icon": "~/.config/wlogout/icons/shutdown.svg"
-}
-{
-    "label" : "suspend",
-    "action" : "systemctl suspend",
-    "text" : "Suspend <b>[U]</b>",
-    "keybind" : "u",
-    "icon": "~/.config/wlogout/icons/suspend.svg"
-}
-{
-    "label" : "reboot",
-    "action" : "systemctl reboot",
-    "text" : "Reboot <b>[R]</b>",
-    "keybind" : "r",
-    "icon": "~/.config/wlogout/icons/reboot.svg"
+  "margin": 200,
+  "buttons-per-row": "3",
+  "delay-command-ms": 100,
+  "close-on-lost-focus": true,
+  "show-keybinds": true,
+  "buttons": [
+    {
+      "label": "lock",
+      "action": "hyprlock --grace 3",
+      "text": "Lock",
+      "keybind": "l",
+      "icon": "/home/August/.config/wlogout/icons/lock.svg"
+    },
+    {
+      "label": "hibernate",
+      "action": "systemctl hibernate",
+      "text": "Hibernate",
+      "keybind": "h",
+      "icon": "/home/August/.config/wlogout/icons/hibernate.svg"
+    },
+    {
+      "label": "logout",
+      "action": "sleep 1; hyprctl dispatch exit",
+      "text": "Logout",
+      "keybind": "e",
+      "icon": "/home/August/.config/wlogout/icons/logout.svg"
+    },
+    {
+      "label": "shutdown",
+      "action": "systemctl poweroff",
+      "text": "Shutdown",
+      "keybind": "s",
+      "icon": "/home/August/.config/wlogout/icons/shutdown.svg"
+    },
+    {
+      "label": "suspend",
+      "action": "systemctl suspend",
+      "text": "Suspend",
+      "keybind": "u",
+      "icon": "/home/August/.config/wlogout/icons/suspend.svg"
+    },
+    {
+      "label": "reboot",
+      "action": "systemctl reboot",
+      "text": "Reboot",
+      "keybind": "r",
+      "icon": "/home/August/.config/wlogout/icons/reboot.svg"
+    }
+  ]
 }

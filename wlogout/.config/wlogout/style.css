@@ -1,53 +1,52 @@
 * {
-	background-image: none;
-	box-shadow: none;
+  background-image: none;
+  box-shadow: none;
+  font-family: JetBrainsMono Nerd Font Propo;
 }
 
 window {
-	background-color: rgba(25, 23, 36, 0.8);
+  background-color: rgba(25, 23, 36, 0.8);
 }
 
 button {
-	border-radius: 10px;
-	border-color: #9ccfd8;
-	text-decoration-color: #e0def4;
-	color: #e0def4;
-    font-size: 15px;
-	background-color: rgba(0, 0, 0, 0);
-	border-style: solid;
-	border-width: 2px;
-	background-repeat: no-repeat;
-	background-position: center 30%;
-	background-size: 25%;
-    margin: 6px;
+  border-radius: 10px;
+  border: 2px solid #9ccfd8;
+  text-decoration-color: #e0def4;
+  color: #e0def4;
+  font-size: 15px;
+  background-color: rgba(0, 0, 0, 0);
+  background-repeat: no-repeat;
+  background-position: center 30%;
+  background-size: 25%;
+  margin: 6px;
+  padding: 10px;
 }
 
-button:focus, button:active, button:hover {
-	/* 20% Overlay 2, 80% mantle */
-	background-color: rgba(49, 116, 143, 0.5);
-	outline-style: none;
+button:focus,
+button:active,
+button:hover {
+  /* 20% Overlay 2, 80% mantle */
+  background-color: rgba(49, 116, 143, 0.5);
+  outline-style: none;
 }
 
-#lock {
-    background-image: url("/home/August/.config/wlogout/icons/lock.svg");
+button label.action-name {
+  font-size: 16px;
 }
 
-#logout {
-    background-image: url("/home/August/.config/wlogout/icons/logout.svg");
+button label.keybind {
+  font-size: 16px;
+  color: #908caa;
 }
 
-#suspend {
-    background-image: url("/home/August/.config/wlogout/icons/suspend.svg");
+button label.keybind,
+button label.action-name {
+  opacity: 0.7;
 }
 
-#hibernate {
-    background-image: url("/home/August/.config/wlogout/icons/hibernate.svg");
-}
-
-#shutdown {
-    background-image: url("/home/August/.config/wlogout/icons/shutdown.svg");
-}
-
-#reboot {
-    background-image: url("/home/August/.config/wlogout/icons/reboot.svg");
+button:hover label.keybind,
+button:hover label.action-name,
+button:focus label.keybind,
+button:focus label.action-name {
+  opacity: 1;
 }

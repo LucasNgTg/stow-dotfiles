@@ -58,7 +58,9 @@ require("relative-motions"):setup({
 
 require("fuse-archive-nav"):setup({})
 
-require("git"):setup()
+require("git"):setup({
+  order = 1500,
+})
 
 require("githead"):setup()
 

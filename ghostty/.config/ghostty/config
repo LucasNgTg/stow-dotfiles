@@ -1,17 +1,21 @@
-theme = Rose Pine
-window-theme = ghostty
-window-titlebar-background = #1f1d2e
-window-titlebar-foreground = #ebbcba
-window-title-font-family = "JetBrainsMonoNL Nerd Font"
+theme=Rose Pine
+window-theme=ghostty
+window-titlebar-background=#1f1d2e
+window-titlebar-foreground=#ebbcba
+window-title-font-family="JetBrainsMonoNL Nerd Font"
 font-family="JetBrainsMono NFP"
 font-size=13
 gtk-titlebar=false
+
+
+working-directory=inherit
 
 background-opacity=0.85
 background-blur-radius=20
 
 mouse-hide-while-typing
 mouse-scroll-multiplier=3
+confirm-close-surface=false
 
 keybind = shift+up=scroll_page_up
 keybind = shift+down=scroll_page_down

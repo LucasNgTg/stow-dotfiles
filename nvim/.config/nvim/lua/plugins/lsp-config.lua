@@ -21,18 +21,19 @@ return {
 					"emmet_language_server",
 					"texlab",
 					"jsonls",
+					"clangd",
 				},
 			})
 		end,
 	},
 	{
 		"neovim/nvim-lspconfig",
-    cond = function()
-      if vim.fn.getfsize(vim.fn.expand('%')) > 1024 * 512 then
-        return false
-      end
-      return true
-    end,
+		cond = function()
+			if vim.fn.getfsize(vim.fn.expand("%")) > 1024 * 512 then
+				return false
+			end
+			return true
+		end,
 		config = function()
 			-- local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			-- local lspconfig = require("lspconfig")
@@ -41,6 +42,7 @@ return {
 				"lua_ls",
 				"ts_ls",
 				"bashls",
+				"clangd",
 				"pyright",
 				"cssls",
 				"html",
@@ -83,6 +85,17 @@ return {
 					client.server_capabilities.documentFormattingProvider = false
 					client.server_capabilities.documentRangeFormattingProvider = false
 				end,
+			})
+
+			vim.lsp.config("clangd", {
+				init_options = {
+          BreakBeforeBraces = "Allman",
+					BraceWrapping = {
+						AfterControlStatement = true,
+						AfterFunction = true,
+						AfterNamespace = true,
+					},
+				},
 			})
 
 			vim.diagnostic.config({ virtual_text = true })

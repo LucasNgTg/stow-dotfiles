@@ -25,6 +25,7 @@ vim.cmd("set conceallevel=1")
 -- Disable markdown indentation
 vim.g.markdown_recommended_style = 0
 
+-- Insert comment leader in markdown
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	pattern = "*.md",
 	callback = function()
@@ -32,6 +33,15 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	end,
 })
 
+-- Insert comment leader in python
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+	pattern = "*.py",
+	callback = function()
+		vim.cmd("set formatoptions+=ro")
+	end,
+})
+
+-- Don't insert comment leader in CSS
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	pattern = "*.css",
 	callback = function()

@@ -13,7 +13,7 @@ return {
 				indent = { enable = false },
 			})
 
-      vim.filetype.add({ extension = { fsh = "vsh" } })
+      vim.filetype.add({ extension = { fsh = "cpp" } })
 		end,
 	},
 }

@@ -2,12 +2,11 @@ local function confirm(message, command)
 	local yes = ya.confirm({
 		pos = { "center", w = 60, h = 10 },
 		title = "Extract?",
-		content = ui.Text(message):wrap(ui.Wrap.YES),
+		body = ui.Text(message):wrap(ui.Wrap.YES),
 	})
 
 	if yes then
-    -- ya.emit("shell", {"ya", "pub", "extract", list = true, "$@"})
-    os.execute("ya pub extract --list " .. command)
+		os.execute("ya pub extract --list " .. command)
 	end
 end
 
@@ -42,8 +41,8 @@ local get_selected_files = ya.sync(function()
 	local selected = {}
 	local is_archive = false
 
-  selected.message = ""
-  selected.command = ""
+	selected.message = ""
+	selected.command = ""
 
 	for _, url in pairs(cx.active.selected) do
 		local url_str = tostring(url)
@@ -51,7 +50,7 @@ local get_selected_files = ya.sync(function()
 
 		if url and is_archive then
 			selected.message = selected.message .. "\n" .. url_str:match("([^/\\]+)$")
-      selected.command = selected.command .. " " .. url_str
+			selected.command = selected.command .. ya.quote(url_str) .. " "
 		else
 			return {}
 		end
@@ -66,9 +65,9 @@ local function entry()
 	local selected = get_selected_files()
 
 	if selected.message ~= "" then
-			confirm("The following files will be extracted:\n" .. selected.message, selected.command)
+		confirm("The following files will be extracted:\n" .. selected.message, selected.command)
 	elseif hovered_url and is_archive then
-			confirm("The following file will be extracted:\n\n" .. hovered_url:match("([^/\\]+)$"), hovered_url)
+		confirm("The following file will be extracted:\n\n" .. hovered_url:match("([^/\\]+)$"), ya.quote(hovered_url))
 	end
 end
 

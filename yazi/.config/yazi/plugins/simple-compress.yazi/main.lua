@@ -64,7 +64,7 @@ local function entry()
 	if hovered and hovered.is_dir then
 		local file_name, event = ya.input({
 			title = "Create archive:",
-			position = { "top-center", y = 3, w = 40 },
+			pos = { "top-center", y = 3, w = 40 },
 		})
 
 		if event ~= 1 then

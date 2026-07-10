@@ -1,0 +1,6 @@
+[Unit]
+Description=Netfilter Tables
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nft -f /home/August/.local/bin/nftables.conf

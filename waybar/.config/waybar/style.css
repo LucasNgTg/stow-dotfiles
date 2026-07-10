@@ -35,6 +35,7 @@ button:hover {
 #custom-power,
 #disk,
 #idle_inhibitor,
+#language,
 #memory,
 #mpris,
 #network,
@@ -154,6 +155,29 @@ Left Modules
   color: @pine;
 }
 
+#custom-expand-icon {
+  color: @subtle;
+  padding: 0 3px;
+}
+
+#tray-expander {
+  background-color: @overlay;
+  padding-left: 3px;
+}
+
+#tray {
+  padding: 0 3px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @love;
+}
+
 /* -------------
 Center Modules
 --------------*/
@@ -231,29 +255,6 @@ Right Modules
   border-bottom-color: @love;
 }
 
-#custom-expand-icon {
-  color: @subtle;
-  padding: 0 3px;
-}
-
-#tray-expander {
-  background-color: @overlay;
-  padding-left: 3px;
-}
-
-#tray {
-  padding: 0 3px;
-}
-
-#tray > .passive {
-  -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-  -gtk-icon-effect: highlight;
-  background-color: @love;
-}
-
 #battery {
   color: @rose;
 }
@@ -294,6 +295,15 @@ Right Modules
   animation-timing-function: steps(12);
   animation-iteration-count: infinite;
   animation-direction: alternate;
+}
+
+#language {
+  color: @iris;
+  padding: 0;
+}
+
+#language:hover {
+  border-bottom-color: @iris;
 }
 
 #idle_inhibitor.activated {

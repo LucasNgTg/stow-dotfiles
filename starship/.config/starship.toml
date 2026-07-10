@@ -172,7 +172,7 @@ symbol = " "
 
 [python]
 style = "bg:overlay fg:foam"
-format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
+format = "[](fg:overlay)[$symbol$virtualenv $version]($style)[](fg:overlay) "
 disabled = false
 symbol = ' '
 

@@ -7,7 +7,7 @@
 keymap = [
   # Drag and drop
   { on = "<C-n>", run = '''
-      shell 'dragon-drop "$@"'
+      shell 'dragon-drop "%s"'
       ''',                                    desc = "Drag and drop" },
 
   # Drop to shell
@@ -236,6 +236,10 @@ prepend_keymap = [
   { on = [ "*", "z" ], run = "plugin simple-compress", desc = "Compress contents to zip" },
   { on = [ "*", "a", "a" ], run = "plugin compress", desc = "Archive selected files" },
   { on = [ "*", "a", "p" ], run = "plugin compress -ph", desc = "Archive selected files (password)" },
+
+  { on = "<C-v>", run = '''
+    shell 'wl-paste > ./0-enunciado.md'
+  ''' }
 ]
 
 [tasks]

@@ -31,6 +31,7 @@
     "mpris",
     "network",
     "battery",
+    "hyprland/language",
     "idle_inhibitor",
     "custom/notify",
     "custom/power",
@@ -112,8 +113,15 @@
       "warning": 20,
       "critical": 10
     }
-    },
-"network": {
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": "us",
+    "format-pt": "br",
+    "on-click": "hyprctl switchxkblayout all next",
+    "keyboard-name": "at-translated-set-2-keyboard"
+  },
+  "network": {
   // "interface": "wlp2*", // (Optional) To force the use of this interface
   "format-wifi": "{icon}",
   "format-ethernet": "󰈁",

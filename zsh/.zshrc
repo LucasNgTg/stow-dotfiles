@@ -1,9 +1,9 @@
 # https://gist.github.com/romkatv/8b318a610dc302bdbe1487bb1847ad99/raw
 # Instant zsh
-source ~/instant-zsh.zsh
-instant-zsh-pre '
- %F{0}%K{0}%F{5}󰣇  %F{6}%(4~|…/%3~|%~)%k%F{0}
-  %F{5}󱞪 %F{6}'
+# source ~/instant-zsh.zsh
+# instant-zsh-pre '
+#  %F{0}%K{0}%F{5}󰣇  %F{6}%(4~|…/%3~|%~)%k%F{0}
+#   %F{5}󱞪 %F{6}'
 
 # Lines configured by zsh-newuser-install
 HISTFILE=~/.histfile
@@ -54,8 +54,6 @@ alias paccache-r='paccache -rvk2'
 alias paccache-ru='paccache -ruvk0'
 
 alias notes='cd $HOME/Documents/notes;nvim'
-
-alias y='yazi'
 
 ### End of Aliases
 
@@ -158,14 +156,14 @@ export FZF_DEFAULT_OPTS="
 	--color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
 
 # Yazi
-# function y() {
-#     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-#     yazi "$@" --cwd-file="$tmp"
-#     if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-#         builtin cd -- "$cwd"
-#     fi
-#     rm -f -- "$tmp"
-# }
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    rm -f -- "$tmp"
+}
 
 # Starship
 eval "$(starship init zsh)"
@@ -184,4 +182,4 @@ type starship_zle-keymap-select >/dev/null || \
 [[ -f /home/August/.dart-cli-completion/zsh-config.zsh ]] && . /home/August/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
 
-instant-zsh-post
+# instant-zsh-post
