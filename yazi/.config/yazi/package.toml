@@ -1,17 +1,17 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "ac82af3"
-hash = "eff8ff12fa4e5f035a10d8aeeb4c258d"
+rev = "bb758e2"
+hash = "7b625412411be411153886894d9acaf"
 
 [[plugin.deps]]
 use = "boydaihungst/gvfs"
-rev = "3abc0a2"
-hash = "eed89e75671723c8f9390a2862af0e4e"
+rev = "285e142"
+hash = "b5aa96a507d7f797beb8fc7d907050e2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:types"
-rev = "ac82af3"
-hash = "4161cfa043b5ba3341d82c6869007b41"
+rev = "bb758e2"
+hash = "9105494e98299f392aee95340066da9f"
 
 [[plugin.deps]]
 use = "dedukun/relative-motions"
@@ -20,8 +20,8 @@ hash = "e02a788e5b8ae0fb47fd0193dda589cc"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "ac82af3"
-hash = "6849444b7c2df08eace83f3f86fb55a3"
+rev = "bb758e2"
+hash = "88e56a64b7ce7c4314427452343fef17"
 
 [[plugin.deps]]
 use = "llanosrocas/githead"
@@ -30,8 +30,8 @@ hash = "41dc37a724b2afd21da4f1ea6c1182d8"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:preview-git"
-rev = "6ced611"
-hash = "a0dead568ed2ae2bb4789fe46d9aa84"
+rev = "ce325af"
+hash = "ba369f2f02be9e932cf7882c113d6844"
 
 [[plugin.deps]]
 use = "LucasNgTg/fuse-archive-nav"
@@ -50,8 +50,8 @@ hash = "92fbb5483657fa7976cdf4e0104e18e0"
 
 [[plugin.deps]]
 use = "KKV9/compress"
-rev = "46a6b9f"
-hash = "771af2becc575a3f43d0542de823969d"
+rev = "e60e122"
+hash = "fbaf0adc8efc59555b748d36aab62d40"
 
 [[flavor.deps]]
 use = "Mintass/rose-pine"
@@ -60,5 +60,5 @@ hash = "87da3630653b6d272e43658418599188"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "0670801"
+rev = "4770a34"
 hash = "7dfe41c9c3d9be76da8a844263d0bbed"
