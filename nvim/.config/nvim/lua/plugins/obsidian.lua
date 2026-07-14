@@ -1,7 +1,7 @@
 return {
 	"epwalsh/obsidian.nvim",
 	version = "*", -- recommended, use latest release instead of latest commit
-  ft = "markdown",
+	ft = "markdown",
 	lazy = true,
 	event = {
 		"BufReadPre " .. os.getenv("HOME") .. "/Documents/notes/*",
@@ -21,7 +21,7 @@ return {
 	},
 	config = function()
 		-- Normalize accented chars
-    -- normalizeStr {{{
+		-- normalizeStr {{{
 		local function normalizeStr(str)
 			local tableAccents = {}
 			tableAccents["c3 a0"] = "61"
@@ -92,10 +92,10 @@ return {
 				end)
 				:gsub(" ", "")
 		end
-    -- }}}
+		-- }}}
 
 		require("obsidian").setup({
-      -- worksapces {{{
+			-- worksapces {{{
 			workspaces = {
 				{
 					name = "personal",
@@ -158,7 +158,7 @@ return {
 					strict = true,
 				},
 			},
-      -- }}}
+			-- }}}
 			---@diagnostic disable-next-line: missing-fields
 			daily_notes = {
 				-- Optional, if you keep daily notes in a separate directory.
@@ -220,49 +220,49 @@ return {
 			end,
 		})
 
-    vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-      pattern = "*.md",
-      callback = function ()
-        vim.keymap.set("n", "<leader>bo", ":ObsidianOpen<CR>", {})
-        vim.keymap.set("n", "<leader>bp", ":ObsidianPasteImg ", {})
-        vim.keymap.set("n", "<leader>bn", ":ObsidianNew<CR>", {})
-        vim.keymap.set("n", "<leader>bq", ":ObsidianQuickSwitch<CR>", {})
-        vim.keymap.set("n", "<leader>bt", ":ObsidianTags<CR>", {})
-        vim.keymap.set("n", "<leader>bs", ":ObsidianSearch<CR>", {})
-        vim.keymap.set("n", "<leader>bw", ":ObsidianWorkspace<CR>", {})
-        vim.keymap.set("v", "<leader>bll", ":ObsidianLink -<CR>", {})
-        vim.keymap.set("n", "<leader>blb", ":ObsidianBacklinks<CR>", {})
-        vim.keymap.set("n", "<leader>bls", ":ObsidianLinks<CR>", {})
+		vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+			pattern = "*.md",
+			callback = function()
+				vim.keymap.set("n", "<leader>bo", ":ObsidianOpen<CR>", {})
+				vim.keymap.set("n", "<leader>bp", ":ObsidianPasteImg ", {})
+				vim.keymap.set("n", "<leader>bn", ":ObsidianNew<CR>", {})
+				vim.keymap.set("n", "<leader>bq", ":ObsidianQuickSwitch<CR>", {})
+				vim.keymap.set("n", "<leader>bt", ":ObsidianTags<CR>", {})
+				vim.keymap.set("n", "<leader>bs", ":ObsidianSearch<CR>", {})
+				vim.keymap.set("n", "<leader>bw", ":ObsidianWorkspace<CR>", {})
+				vim.keymap.set("v", "<leader>bll", ":ObsidianLink -<CR>", {})
+				vim.keymap.set("n", "<leader>blb", ":ObsidianBacklinks<CR>", {})
+				vim.keymap.set("n", "<leader>bls", ":ObsidianLinks<CR>", {})
 
-        local prev_reg
-        vim.keymap.set("v", "<leader>bln", function()
-          -- Remember which register was in use before "b"
-          prev_reg = vim.fn.getreg(vim.v.register)
-          return '"by:ObsidianLinkNew '
-        end, { expr = true })
+				local prev_reg
+				vim.keymap.set("v", "<leader>bln", function()
+					-- Remember which register was in use before "b"
+					prev_reg = vim.fn.getreg(vim.v.register)
+					return '"by:ObsidianLinkNew '
+				end, { expr = true })
 
-        -- Prevent selected text from changing when creating a new link with specified title
-        vim.keymap.set("c", "<CR>", function()
-          local reg_b = vim.fn.strtrans(vim.fn.getreg("b"))
-          local enter_key = vim.api.nvim_replace_termcodes("<CR>", true, false, true)
+				-- Prevent selected text from changing when creating a new link with specified title
+				vim.keymap.set("c", "<CR>", function()
+					local reg_b = vim.fn.strtrans(vim.fn.getreg("b"))
+					local enter_key = vim.api.nvim_replace_termcodes("<CR>", true, false, true)
 
-          -- Check if command is ObsidianLinkNew
-          if string.sub(vim.fn.getcmdline(), 1, 15) == "ObsidianLinkNew" then
-            -- Remove new line character if present
-            if string.sub(reg_b, -2, -1) == "^@" then
-              vim.fn.setreg("b", string.sub(reg_b, 1, -3))
-            end
+					-- Check if command is ObsidianLinkNew
+					if string.sub(vim.fn.getcmdline(), 1, 15) == "ObsidianLinkNew" then
+						-- Remove new line character if present
+						if string.sub(reg_b, -2, -1) == "^@" then
+							vim.fn.setreg("b", string.sub(reg_b, 1, -3))
+						end
 
-            -- Restore link text
-            vim.api.nvim_feedkeys(enter_key .. 'f|l"_dt]h"bp', "n", false)
+						-- Restore link text
+						vim.api.nvim_feedkeys(enter_key .. 'f|l"_dt]h"bp', "n", false)
 
-            -- Restore active register
-            vim.fn.setreg("", prev_reg)
-          else
-            vim.api.nvim_feedkeys(enter_key, "n", false)
-          end
-        end)
-      end
-    })
+						-- Restore active register
+						vim.fn.setreg("", prev_reg)
+					else
+						vim.api.nvim_feedkeys(enter_key, "n", false)
+					end
+				end)
+			end,
+		})
 	end,
 }

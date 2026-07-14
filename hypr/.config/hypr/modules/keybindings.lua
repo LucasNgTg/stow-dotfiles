@@ -20,7 +20,7 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(p.menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
-hl.bind(mainMod .. " + I", hl.dsp.window.swap({ target = "next" }))
+hl.bind(mainMod .. " + I", hl.dsp.window.swap({ next = true }))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(p.browser))
 hl.bind(mainMod .. " + BACKSPACE", hl.dsp.exec_cmd("wleave -x --protocol layer-shell"))
 hl.bind(mainMod .. " + EQUAL", hl.dsp.exec_cmd("swaync-client -t -sw"))
