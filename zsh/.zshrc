@@ -55,6 +55,23 @@ alias paccache-ru='paccache -ruvk0'
 
 alias notes='cd $HOME/Documents/notes;nvim'
 
+newsandbox() {
+  name=$1; port=$2
+  mkdir -p ~/sandboxes/$name
+  chmod -R a+rwX ~/sandboxes/$name
+
+  docker run -d --name oh-$name --restart unless-stopped \
+    --memory 4g --cpus 2 \
+    --add-host=host.docker.internal:host-gateway \
+    -p 127.0.0.1:$port:8000 \
+    -v openhands-data-$name:/home/openhands/.openhands \
+    -v ~/sandboxes/$name:/projects \
+    -e SANDBOX_USER_ID=$(id -u) \
+    -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
+    ghcr.io/openhands/agent-canvas:latest
+  echo "Done: http://localhost:$port/canvas"
+}
+
 ### End of Aliases
 
 # Keybinds
