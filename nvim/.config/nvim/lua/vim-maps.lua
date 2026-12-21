@@ -14,30 +14,30 @@ vim.keymap.set("n", "<leader>o", function()
 	insertNewLine(1)
 end, {})
 
-local skip_chars = {
-	["("] = true,
-	[")"] = true,
-	["{"] = true,
-	["}"] = true,
-	["["] = true,
-	["]"] = true,
-	["<"] = true,
-	[">"] = true,
-	['"'] = true,
-	["'"] = true,
-	["`"] = true,
-	["´"] = true,
-	[" "] = true,
-	["*"] = true,
-	[","] = true,
-	[";"] = true,
-}
+-- local skip_chars = {
+-- 	["("] = true,
+-- 	[")"] = true,
+-- 	["{"] = true,
+-- 	["}"] = true,
+-- 	["["] = true,
+-- 	["]"] = true,
+-- 	["<"] = true,
+-- 	[">"] = true,
+-- 	['"'] = true,
+-- 	["'"] = true,
+-- 	["`"] = true,
+-- 	["´"] = true,
+-- 	[" "] = true,
+-- 	["*"] = true,
+-- 	[","] = true,
+-- 	[";"] = true,
+-- }
 
 -- Vscode-like tab
 vim.keymap.set("i", "<Tab>", function()
 	local curr_line_nr = vim.fn.line(".")
-	local curr_col_nr = vim.fn.col(".")
-	local curr_line = vim.fn.getline(".")
+	-- local curr_col_nr = vim.fn.col(".")
+	-- local curr_line = vim.fn.getline(".")
 
 	local prev_indent = vim.fn.indent(vim.fn.prevnonblank(curr_line_nr))
 	local ts_indent = require("nvim-treesitter.indent").get_indent(curr_line_nr)
@@ -52,23 +52,23 @@ vim.keymap.set("i", "<Tab>", function()
 		return "<Tab>"
 	end
 
-	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
-		return "<Right>"
-	end
+	-- if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
+	-- 	return "<Right>"
+	-- end
 
 	return "<Tab>"
 end, { expr = true })
 
-vim.keymap.set("i", "<S-Tab>", function()
-	local curr_line = vim.fn.getline(".")
-	local curr_col_nr = vim.fn.col(".") - 1
-
-	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
-		return "<Left>"
-	end
-
-	return "<Tab>"
-end, { expr = true })
+-- vim.keymap.set("i", "<S-Tab>", function()
+-- 	local curr_line = vim.fn.getline(".")
+-- 	local curr_col_nr = vim.fn.col(".") - 1
+--
+-- 	if skip_chars[curr_line:sub(curr_col_nr, curr_col_nr)] then
+-- 		return "<Left>"
+-- 	end
+--
+-- 	return "<Tab>"
+-- end, { expr = true })
 
 -- Go to new jumping position
 vim.keymap.set("n", "<C-p>", "<C-i>", { noremap = true })
