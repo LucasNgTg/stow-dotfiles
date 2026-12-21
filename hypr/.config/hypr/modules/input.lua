@@ -14,7 +14,7 @@ hl.config({
 		kb_layout = "us,br",
 		kb_variant = "altgr-intl",
 		kb_model = "",
-		kb_options = "caps:escape",
+		-- kb_options = "caps:escape",
 		kb_rules = "",
 
 		follow_mouse = 1,
