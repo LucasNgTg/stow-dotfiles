@@ -50,6 +50,7 @@ return {
 				"emmet_language_server",
 				"texlab",
 				"jsonls",
+        "asm_lsp",
 			})
 			vim.lsp.config("emmet_language_server", {
 				filetypes = {
