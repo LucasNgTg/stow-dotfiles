@@ -1,0 +1,72 @@
+{
+    "2d7a03ce-7cdd-499a-9713-d0064447ce29": {
+        "id": "2d7a03ce-7cdd-499a-9713-d0064447ce29",
+        "name": "Brave Search",
+        "keyword": "?",
+        "cmd": "https://search.brave.com/search?q=%s",
+        "icon": "~/.config/ulauncher/icons/brave.png",
+        "is_default_search": true,
+        "run_without_argument": false,
+        "added": 1737234015.9875522
+    },
+    "62e0035d-6d83-441f-b8ac-8918298befcd": {
+        "id": "62e0035d-6d83-441f-b8ac-8918298befcd",
+        "name": "Arch Wiki",
+        "keyword": "arch",
+        "cmd": "https://wiki.archlinux.org/index.php?search=%s&title=Special%3ASearch&wprov=acrw1_-1",
+        "icon": "~/.config/ulauncher/icons/arch-wiki.png",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1737236313.577729
+    },
+    "a49f32ae-bbe3-4144-92e2-fe10217d3520": {
+        "id": "a49f32ae-bbe3-4144-92e2-fe10217d3520",
+        "name": "Arch Packages",
+        "keyword": "apkg",
+        "cmd": "https://archlinux.org/packages/?sort=&q=%s&maintainer=&flagged=",
+        "icon": "~/.config/ulauncher/icons/arch-packages.png",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1737240970.7599213
+    },
+    "696a7412-f7e1-45b3-8538-e3a0e4a306e9": {
+        "id": "696a7412-f7e1-45b3-8538-e3a0e4a306e9",
+        "name": "AUR",
+        "keyword": "aur",
+        "cmd": "https://aur.archlinux.org/packages?K=%s",
+        "icon": "~/.config/ulauncher/icons/arch-packages.png",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1737244542.8781292
+    },
+    "eaf3d25b-9ebb-47d8-be30-62b46007002e": {
+        "id": "eaf3d25b-9ebb-47d8-be30-62b46007002e",
+        "name": "MDN",
+        "keyword": "mdn",
+        "cmd": "https://developer.mozilla.org/en-US/search?q=%s",
+        "icon": "~/.config/ulauncher/icons/mdn.png",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1737428933.0888562
+    },
+    "fe5da322-da46-49e6-a460-1f19d2a4391f": {
+        "id": "fe5da322-da46-49e6-a460-1f19d2a4391f",
+        "name": "YouTube",
+        "keyword": "yt",
+        "cmd": "https://www.youtube.com/results?search_query=%s",
+        "icon": "~/.config/ulauncher/icons/youtube.png",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1738050241.7806778
+    },
+    "c8bd2a79-9ea0-42f8-a9e1-209243acbfe9": {
+        "id": "c8bd2a79-9ea0-42f8-a9e1-209243acbfe9",
+        "name": "Icon-Icons",
+        "keyword": "icon",
+        "cmd": "https://icon-icons.com/search/icons/?filtro=%s",
+        "icon": "~/.config/ulauncher/icons/icon-icons.svg",
+        "is_default_search": false,
+        "run_without_argument": false,
+        "added": 1738050359.8929057
+    }
+}
