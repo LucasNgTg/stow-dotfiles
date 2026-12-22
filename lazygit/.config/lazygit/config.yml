@@ -1,0 +1,14 @@
+customCommands:
+  - key: '<c-a>'
+    context: 'files'
+    description: 'Set author'
+    prompts:
+      - type: 'input'
+        title: 'Author Name'
+        key: 'Name'
+        initialValue: ''
+      - type: 'input'
+        title: 'E-mail Address'
+        key: 'Email'
+        initialValue: ''
+    command: 'git config user.name "{{ .Form.Name }}" && git config user.email "{{ .Form.Email }}"'
