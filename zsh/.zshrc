@@ -55,6 +55,8 @@ alias paccache-ru='paccache -ruvk0'
 
 alias notes='cd $HOME/Documents/notes;nvim'
 
+alias opencode='OPENAI_TARGET_API_URL=http://localhost:20128/v1 headroom wrap opencode'
+
 newsandbox() {
   name=$1; port=$2
   mkdir -p ~/sandboxes/$name
